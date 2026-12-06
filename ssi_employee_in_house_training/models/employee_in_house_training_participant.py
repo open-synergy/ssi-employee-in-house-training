@@ -137,6 +137,42 @@ class EmployeeInHouseTrainingParticipant(models.Model):
         string="Answers",
         help="Answers of the participant to the pre-test and post-test.",
     )
+    evaluation_open = fields.Boolean(
+        string="Evaluation Open",
+        related="training_id.evaluation_open",
+        help="Checked while the evaluation of the activity is open.",
+    )
+    evaluation_answer_ids = fields.One2many(
+        comodel_name="employee_in_house_training_evaluation_answer",
+        inverse_name="participant_id",
+        string="Evaluation Answers",
+        help="Answers of the participant to the evaluation.",
+    )
+    evaluation_score = fields.Float(
+        string="Evaluation Score",
+        digits=(16, 2),
+        readonly=True,
+        copy=False,
+        help="Score of the evaluation. Only meaningful once it is " "submitted.",
+    )
+    evaluation_start_time = fields.Datetime(
+        string="Evaluation Start Time",
+        readonly=True,
+        copy=False,
+        help="Time when the participant first opened the evaluation.",
+    )
+    evaluation_end_time = fields.Datetime(
+        string="Evaluation End Time",
+        readonly=True,
+        copy=False,
+        help="Time when the participant submitted the evaluation.",
+    )
+    evaluation_submitted = fields.Boolean(
+        string="Evaluation Submitted",
+        readonly=True,
+        copy=False,
+        help="Checked when the participant submitted the evaluation.",
+    )
 
     @api.depends(
         "attendance_ids.is_present",
@@ -430,6 +466,219 @@ class EmployeeInHouseTrainingParticipant(models.Model):
                 "%s_test_score" % test_type: result,
                 "%s_test_end_time" % test_type: fields.Datetime.now(),
                 "%s_test_submitted" % test_type: True,
+            }
+        )
+        return result
+
+    def _check_evaluation_available(self):
+        """Validate that the participant can fill the evaluation now.
+
+        The current user must be the participant, the evaluation must
+        be open and it must not be submitted yet.
+
+        :raises AccessError: when the participant is another user
+        :raises UserError: when the evaluation is closed or submitted
+        """
+        self.ensure_one()
+        self._check_test_owner()
+        participant = self.sudo()
+        if not participant.training_id.evaluation_open or (
+            participant.evaluation_submitted
+        ):
+            raise UserError(
+                _(
+                    "Context: Fill evaluation\n"
+                    "Database ID: %s\n"
+                    "Problem: The evaluation is closed or already submitted\n"
+                    "Solution: Fill the evaluation only while it is open, "
+                    "once"
+                )
+                % (self.id)
+            )
+
+    def _get_evaluation_items(self):
+        """Return the items that are part of the evaluation.
+
+        :return: active items of active sections, in the order of the
+            sections and of the items, read with elevated rights
+        """
+        self.ensure_one()
+        obj_item = self.env["employee_in_house_training_evaluation_item"].sudo()
+        items = obj_item.search([("section_id.active", "=", True)])
+        return items.sorted(
+            lambda r: (r.section_id.sequence, r.section_id.id, r.sequence, r.id)
+        )
+
+    def action_start_evaluation(self):
+        """Open the evaluation page of the participant.
+
+        :return: ``ir.actions.client`` that opens the evaluation page
+        """
+        self.ensure_one()
+        self._check_evaluation_available()
+        return {
+            "type": "ir.actions.client",
+            "tag": "ssi_employee_in_house_training.evaluation_page",
+            "name": _("Evaluation"),
+            "params": {"participant_id": self.id},
+        }
+
+    def get_evaluation_data(self):
+        """Return the sections, items and saved answers of the evaluation.
+
+        The start time is filled on the first call. A submitted
+        evaluation is returned too, so the page can show it in read mode.
+
+        :return: dict with ``title``, ``submitted``, ``score`` and
+            ``sections`` (each with its ``trainers`` and ``items``)
+        """
+        self.ensure_one()
+        self._check_test_owner()
+        participant = self.sudo()
+        submitted = participant.evaluation_submitted
+        if not submitted:
+            self._check_evaluation_available()
+            if not participant.evaluation_start_time:
+                participant.write({"evaluation_start_time": fields.Datetime.now()})
+        saved = {
+            answer.item_id.id: answer for answer in participant.evaluation_answer_ids
+        }
+        training = participant.training_id
+        trainer_section = self.env.ref(
+            "ssi_employee_in_house_training."
+            "employee_in_house_training_evaluation_section_trainer",
+            raise_if_not_found=False,
+        )
+        sections = []
+        for item in self._get_evaluation_items():
+            if not sections or sections[-1]["id"] != item.section_id.id:
+                is_trainer = trainer_section and item.section_id == trainer_section
+                trainers = training.trainer_partner_ids.mapped("name")
+                sections.append(
+                    {
+                        "id": item.section_id.id,
+                        "name": item.section_id.name,
+                        "trainers": trainers if is_trainer else [],
+                        "items": [],
+                    }
+                )
+            answer = saved.get(item.id)
+            sections[-1]["items"].append(
+                {
+                    "id": item.id,
+                    "name": item.name,
+                    "item_type": item.item_type,
+                    "rating": answer.rating if answer else 0,
+                    "text": (answer.text or "") if answer else "",
+                }
+            )
+        return {
+            "title": training.name,
+            "submitted": submitted,
+            "score": participant.evaluation_score if submitted else 0.0,
+            "sections": sections,
+        }
+
+    def save_evaluation_answer(self, item_id, rating, text):
+        """Save the answer of one item, replacing a previous one.
+
+        :param item_id: id of the answered item
+        :param rating: rating from 1 to 5, used by rating items
+        :param text: free text, used by text items
+        :return: True when the answer is saved
+        :raises UserError: when the item is not part of the evaluation
+        """
+        self.ensure_one()
+        self._check_evaluation_available()
+        item = self._get_evaluation_items().filtered(lambda r: r.id == item_id)
+        if not item:
+            raise UserError(
+                _(
+                    "Context: Save evaluation answer\n"
+                    "Database ID: %s\n"
+                    "Problem: The item is not part of the evaluation\n"
+                    "Solution: Answer an item that is shown on the page"
+                )
+                % (self.id)
+            )
+        values = {"rating": 0, "text": False}
+        if item.item_type == "rating":
+            values["rating"] = rating
+        else:
+            values["text"] = text
+        obj_answer = self.env["employee_in_house_training_evaluation_answer"].sudo()
+        existing = obj_answer.search(
+            [("participant_id", "=", self.id), ("item_id", "=", item.id)]
+        )
+        if existing:
+            existing.write(values)
+        else:
+            values.update({"participant_id": self.id, "item_id": item.id})
+            obj_answer.create(values)
+        return True
+
+    def _compute_evaluation_score(self, items, answers):
+        """Compute the evaluation score of the participant.
+
+        The score is the average of the section averages. Only the
+        sections with at least one rating item are counted.
+
+        :param items: evaluation items of the evaluation
+        :param answers: dict of item id to answer record
+        :return: the evaluation score
+        """
+        self.ensure_one()
+        averages = []
+        for section in items.mapped("section_id"):
+            ratings = [
+                answers[item.id].rating
+                for item in items
+                if item.section_id == section and item.item_type == "rating"
+            ]
+            if ratings:
+                averages.append(sum(ratings) / len(ratings))
+        result = 0.0
+        if averages:
+            result = sum(averages) / len(averages)
+        return result
+
+    def submit_evaluation(self):
+        """Submit the evaluation and compute its score.
+
+        Every item of the evaluation must be answered. The score is the
+        average of the average rating of each section.
+
+        :return: the score of the evaluation
+        :raises UserError: when an item is not answered yet
+        """
+        self.ensure_one()
+        self._check_evaluation_available()
+        participant = self.sudo()
+        items = self._get_evaluation_items()
+        answers = {
+            answer.item_id.id: answer for answer in participant.evaluation_answer_ids
+        }
+        for item in items:
+            answer = answers.get(item.id)
+            filled = bool(answer) and (
+                answer.rating if item.item_type == "rating" else answer.text
+            )
+            if not filled:
+                raise UserError(
+                    _(
+                        "Context: Submit evaluation\n"
+                        "Database ID: %s\n"
+                        "Problem: The evaluation has an unanswered item\n"
+                        "Solution: Answer every item before submitting"
+                    )
+                    % (self.id)
+                )
+        result = self._compute_evaluation_score(items, answers)
+        participant.write(
+            {
+                "evaluation_score": result,
+                "evaluation_end_time": fields.Datetime.now(),
+                "evaluation_submitted": True,
             }
         )
         return result

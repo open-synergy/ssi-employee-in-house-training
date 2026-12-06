@@ -111,6 +111,20 @@
                             groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
                             attrs="{'invisible':[('post_test_open','=',False)]}"
                         />
+            <button
+                            name="action_open_evaluation"
+                            string="Open Evaluation"
+                            type="object"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':['|',('state','!=','open'),('evaluation_open','=',True)]}"
+                        />
+            <button
+                            name="action_close_evaluation"
+                            string="Close Evaluation"
+                            type="object"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':[('evaluation_open','=',False)]}"
+                        />
           </xpath>
           <xpath expr="//div[@name='button_box']" position="inside">
             <button
@@ -142,6 +156,11 @@
             <field name="type_id" />
             <field name="location" />
             <field name="trainer_partner_ids" widget="many2many_tags" />
+            <field name="evaluation_open" />
+            <field name="average_attendance_rate" />
+            <field name="average_pre_test_score" />
+            <field name="average_post_test_score" />
+            <field name="average_evaluation_score" />
           </xpath>
           <xpath expr="//group[@name='header_right']" position="inside">
             <field name="date_start" />
@@ -171,6 +190,11 @@
                   <field
                                         name="post_test_score"
                                         attrs="{'invisible':[('post_test_submitted','=',False)]}"
+                                    />
+                  <field name="evaluation_submitted" />
+                  <field
+                                        name="evaluation_score"
+                                        attrs="{'invisible':[('evaluation_submitted','=',False)]}"
                                     />
                 </tree>
                 <form>

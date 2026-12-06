@@ -13,9 +13,18 @@
                 type="text/scss"
                 href="/ssi_employee_in_house_training/static/src/scss/test_page.scss"
             />
+            <link
+                rel="stylesheet"
+                type="text/scss"
+                href="/ssi_employee_in_house_training/static/src/scss/evaluation_page.scss"
+            />
             <script
                 type="text/javascript"
                 src="/ssi_employee_in_house_training/static/src/js/test_page.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_employee_in_house_training/static/src/js/evaluation_page.js"
             />
         </xpath>
     </template>
@@ -37,6 +46,10 @@
             <script
                 type="text/javascript"
                 src="/ssi_employee_in_house_training/static/tests/tours/employee_in_house_training_participant_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_employee_in_house_training/static/tests/tours/employee_in_house_training_evaluation_tour.js"
             />
         </xpath>
     </template>

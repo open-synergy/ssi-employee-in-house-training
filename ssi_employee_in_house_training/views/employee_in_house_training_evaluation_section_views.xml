@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <record
+            id="employee_in_house_training_evaluation_section_view_search"
+            model="ir.ui.view"
+        >
+      <field name="name">employee_in_house_training_evaluation_section - search</field>
+      <field name="model">employee_in_house_training_evaluation_section</field>
+      <field
+                name="inherit_id"
+                ref="ssi_master_data_mixin.mixin_master_data_view_search"
+            />
+      <field name="mode">primary</field>
+      <field name="arch" type="xml">
+        <data />
+      </field>
+    </record>
+
+    <record
+            id="employee_in_house_training_evaluation_section_view_tree"
+            model="ir.ui.view"
+        >
+      <field name="name">employee_in_house_training_evaluation_section - tree</field>
+      <field name="model">employee_in_house_training_evaluation_section</field>
+      <field
+                name="inherit_id"
+                ref="ssi_master_data_mixin.mixin_master_data_view_tree"
+            />
+      <field name="mode">primary</field>
+      <field name="arch" type="xml">
+        <data>
+          <xpath expr="//field[@name='id']" position="before">
+            <field name="sequence" widget="handle" />
+          </xpath>
+        </data>
+      </field>
+    </record>
+
+    <record
+            id="employee_in_house_training_evaluation_section_view_form"
+            model="ir.ui.view"
+        >
+      <field name="name">employee_in_house_training_evaluation_section - form</field>
+      <field name="model">employee_in_house_training_evaluation_section</field>
+      <field
+                name="inherit_id"
+                ref="ssi_master_data_mixin.mixin_master_data_view_form"
+            />
+      <field name="mode">primary</field>
+      <field name="arch" type="xml">
+        <data>
+          <xpath expr="//field[@name='code']" position="after">
+            <field name="sequence" />
+          </xpath>
+        </data>
+      </field>
+    </record>
+
+    <record
+            id="employee_in_house_training_evaluation_section_action"
+            model="ir.actions.act_window"
+        >
+      <field name="name">Employee In-House Training Evaluation Sections</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">employee_in_house_training_evaluation_section</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+            id="employee_in_house_training_evaluation_section_menu"
+            name="In-House Training Evaluation Sections"
+            action="employee_in_house_training_evaluation_section_action"
+            groups="employee_in_house_training_evaluation_section_group"
+            parent="ssi_hr.menu_career_configuration"
+            sequence="110"
+        />
+  </data>
+</odoo>

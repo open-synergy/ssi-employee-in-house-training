@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data noupdate="1">
+    <record
+            id="employee_in_house_training_evaluation_section_trainer"
+            model="employee_in_house_training_evaluation_section"
+        >
+      <field name="name">Trainer</field>
+      <field name="code">TRAINER</field>
+      <field name="sequence">10</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_01"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Trainer Name</field>
+      <field name="code">TRAINER-01</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">text</field>
+      <field name="sequence">10</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_02"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Appearance</field>
+      <field name="code">TRAINER-02</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">20</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_03"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Skill in Attracting Participants' Attention</field>
+      <field name="code">TRAINER-03</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">30</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_04"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Skill in Creating a Conducive Atmosphere</field>
+      <field name="code">TRAINER-04</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">40</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_05"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Mastery of the Material</field>
+      <field name="code">TRAINER-05</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">50</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_06"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Clarity of Material Delivery</field>
+      <field name="code">TRAINER-06</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">60</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_07"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Ability to Answer Participants' Questions</field>
+      <field name="code">TRAINER-07</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">70</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_08"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Self-Control and Emotional Stability</field>
+      <field name="code">TRAINER-08</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">80</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_trainer_09"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Your Notes on the Trainer</field>
+      <field name="code">TRAINER-09</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_trainer"
+            />
+      <field name="item_type">text</field>
+      <field name="sequence">90</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_section_material"
+            model="employee_in_house_training_evaluation_section"
+        >
+      <field name="name">Material</field>
+      <field name="code">MATERIAL</field>
+      <field name="sequence">20</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_material_01"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Material Presentation</field>
+      <field name="code">MATERIAL-01</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_material"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">10</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_material_02"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Material Completeness</field>
+      <field name="code">MATERIAL-02</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_material"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">20</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_material_03"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Relevance of the Material to the Objectives</field>
+      <field name="code">MATERIAL-03</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_material"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">30</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_material_04"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Adds Knowledge or Skills</field>
+      <field name="code">MATERIAL-04</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_material"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">40</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_material_05"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Relevance of the Questions/Tests to the Material</field>
+      <field name="code">MATERIAL-05</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_material"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">50</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_material_06"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Your Notes on the Material</field>
+      <field name="code">MATERIAL-06</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_material"
+            />
+      <field name="item_type">text</field>
+      <field name="sequence">60</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_section_facility"
+            model="employee_in_house_training_evaluation_section"
+        >
+      <field name="name">Facilities and Infrastructure</field>
+      <field name="code">FACILITY</field>
+      <field name="sequence">30</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_facility_01"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Activity Area/Location</field>
+      <field name="code">FACILITY-01</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_facility"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">10</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_facility_02"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Completeness of Supporting Facilities</field>
+      <field name="code">FACILITY-02</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_facility"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">20</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_facility_03"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Activity Schedule and Rundown</field>
+      <field name="code">FACILITY-03</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_facility"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">30</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_facility_04"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Catering</field>
+      <field name="code">FACILITY-04</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_facility"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">40</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_facility_05"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Activity Committee</field>
+      <field name="code">FACILITY-05</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_facility"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">50</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_facility_06"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">Your Notes on the Facilities and Infrastructure</field>
+      <field name="code">FACILITY-06</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_facility"
+            />
+      <field name="item_type">text</field>
+      <field name="sequence">60</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_section_special"
+            model="employee_in_house_training_evaluation_section"
+        >
+      <field name="name">Special Notes</field>
+      <field name="code">SPECIAL</field>
+      <field name="sequence">40</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_special_01"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field name="name">This training is what I need</field>
+      <field name="code">SPECIAL-01</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_special"
+            />
+      <field name="item_type">rating</field>
+      <field name="sequence">10</field>
+    </record>
+    <record
+            id="employee_in_house_training_evaluation_item_special_02"
+            model="employee_in_house_training_evaluation_item"
+        >
+      <field
+                name="name"
+            >Your input on the overall activity for future improvement</field>
+      <field name="code">SPECIAL-02</field>
+      <field
+                name="section_id"
+                ref="employee_in_house_training_evaluation_section_special"
+            />
+      <field name="item_type">text</field>
+      <field name="sequence">20</field>
+    </record>
+  </data>
+</odoo>
