@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<!-- Data Ownership -->
+<record id="employee_in_house_training_ou_group" model="res.groups">
+    <field name="name">Operating Unit</field>
+    <field
+            name="category_id"
+            ref="ssi_employee_in_house_training.employee_in_house_training_data_ownership"
+        />
+</record>
+
+<record
+        id="ssi_employee_in_house_training.employee_in_house_training_company_group"
+        model="res.groups"
+    >
+    <field
+            name="implied_ids"
+            eval="[(4, ref('employee_in_house_training_ou_group'))]"
+        />
+</record>
+</odoo>
