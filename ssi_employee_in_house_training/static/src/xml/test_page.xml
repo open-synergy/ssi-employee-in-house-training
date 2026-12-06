@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+  <t t-name="ssi_employee_in_house_training.TestPage">
+    <div class="o_eit_test_page">
+      <div class="o_eit_test_title">
+        <h2 t-esc="widget.data.title" />
+        <t t-if="widget.data.submitted">
+          <div class="o_eit_test_score alert alert-success">
+            Your score: <b t-esc="widget.data.score.toFixed(2)" />
+          </div>
+        </t>
+      </div>
+      <t t-foreach="widget.data.questions" t-as="question">
+        <div class="o_eit_question card" t-att-data-question="question.id">
+          <div class="card-body">
+            <p class="o_eit_question_text">
+              <b t-esc="question_index + 1" />. <t t-esc="question.question" />
+            </p>
+            <t t-foreach="question.options" t-as="option">
+              <div class="o_eit_option_row radio">
+                <label>
+                  <input
+                                        type="radio"
+                                        class="o_eit_option"
+                                        t-att-name="'question_' + question.id"
+                                        t-att-value="option.key"
+                                        t-att-data-question="question.id"
+                                        t-att-checked="widget.isChecked(question.id, option.key) ? 'checked' : false"
+                                        t-att-disabled="widget.data.submitted ? 'disabled' : false"
+                                    />
+                  <span class="o_eit_option_key" t-esc="option.key.toUpperCase()" />.
+                  <span class="o_eit_option_label" t-esc="option.label" />
+                </label>
+              </div>
+            </t>
+          </div>
+        </div>
+      </t>
+      <t t-if="!widget.data.submitted">
+        <button type="button" class="btn btn-primary o_eit_submit">Submit</button>
+      </t>
+    </div>
+  </t>
+</templates>

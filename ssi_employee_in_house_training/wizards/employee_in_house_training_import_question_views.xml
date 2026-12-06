@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <record
+            id="employee_in_house_training_import_question_view_form"
+            model="ir.ui.view"
+        >
+      <field name="name">employee_in_house_training_import_question - form</field>
+      <field name="model">employee_in_house_training_import_question</field>
+      <field name="arch" type="xml">
+        <form>
+          <group name="main" col="2">
+            <field name="training_id" invisible="1" />
+            <field name="filename" invisible="1" />
+            <field name="file" filename="filename" />
+          </group>
+          <footer>
+            <button
+                            name="action_import"
+                            string="Import"
+                            type="object"
+                            class="btn-primary"
+                        />
+            <button
+                            name="action_download_template"
+                            string="Download Template"
+                            type="object"
+                            class="btn-default"
+                        />
+            <button string="Cancel" class="btn-default" special="cancel" />
+          </footer>
+        </form>
+      </field>
+    </record>
+
+    <record
+            id="employee_in_house_training_import_question_action"
+            model="ir.actions.act_window"
+        >
+      <field name="name">Import Questions</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">employee_in_house_training_import_question</field>
+      <field name="view_mode">form</field>
+      <field name="target">new</field>
+    </record>
+  </data>
+</odoo>

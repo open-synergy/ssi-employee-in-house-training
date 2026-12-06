@@ -8,3 +8,7 @@ from . import test_employee_in_house_training_controller
 from . import test_employee_in_house_training_import
 from . import test_ui_employee_in_house_training_type
 from . import test_ui_employee_in_house_training
+from . import test_employee_in_house_training_test
+from . import test_employee_in_house_training_test_page
+from . import test_employee_in_house_training_import_question
+from . import test_ui_employee_in_house_training_participant

@@ -7,3 +7,5 @@ from . import employee_in_house_training
 from . import employee_in_house_training_day
 from . import employee_in_house_training_participant
 from . import employee_in_house_training_attendance
+from . import employee_in_house_training_question
+from . import employee_in_house_training_answer

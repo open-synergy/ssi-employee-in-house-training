@@ -48,6 +48,28 @@ class TestUiEmployeeInHouseTraining(HttpSavepointCase):
         training.invalidate_cache()
 
     @classmethod
+    def _create_open_training_with_question(cls, location):
+        """Create a training on progress that has one question.
+
+        :param location: unique location, used as the row marker
+        :return: training record
+        """
+        training = cls._create_training(location, location + " Employee")
+        cls.env["employee_in_house_training_question"].create(
+            {
+                "training_id": training.id,
+                "question": "TOUR EIT question?",
+                "option_a": "A",
+                "option_b": "B",
+                "option_c": "C",
+                "option_d": "D",
+                "correct_answer": "a",
+            }
+        )
+        cls._open_training(training)
+        return training
+
+    @classmethod
     def setUpClass(cls):
         """Create the records the instructions start from.
 
@@ -84,6 +106,23 @@ class TestUiEmployeeInHouseTraining(HttpSavepointCase):
             "TOUR EIT LOC Cancel", "TOUR EIT Cancel Employee"
         )
         cls._open_training(cls.training_cancel)
+        # 16-open-pre-test.md -- training on progress with a question.
+        cls.training_open_pre = cls._create_open_training_with_question(
+            "TOUR EIT LOC OpenPre"
+        )
+        # 17-close-pre-test.md -- training whose pre-test is open.
+        cls.training_close_pre = cls._create_open_training_with_question(
+            "TOUR EIT LOC ClosePre"
+        )
+        cls.training_close_pre.action_open_pre_test()
+        # 18-open-post-test.md -- training on progress with a question.
+        cls.training_open_post = cls._create_open_training_with_question(
+            "TOUR EIT LOC OpenPost"
+        )
+        # 20-import-questions.md -- training on progress.
+        cls.training_import_q = cls._create_training(
+            "TOUR EIT LOC ImportQ", "TOUR EIT ImportQ Employee"
+        )
 
     def test_create(self):
         """Run the create tour of a training.
@@ -137,5 +176,52 @@ class TestUiEmployeeInHouseTraining(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_employee_in_house_training_employee_in_house_training_cancel",
+            login="admin",
+        )
+
+    def test_open_pre_test(self):
+        """Run the open pre-test tour of a training.
+
+        IK: docs/employee_in_house_training/16-open-pre-test.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_employee_in_house_training_employee_in_house_training_open_pre_test",
+            login="admin",
+        )
+
+    def test_close_pre_test(self):
+        """Run the close pre-test tour of a training.
+
+        IK: docs/employee_in_house_training/17-close-pre-test.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_employee_in_house_training_employee_in_house_training_close_pre_test",
+            login="admin",
+        )
+
+    def test_open_post_test(self):
+        """Run the open post-test tour of a training.
+
+        IK: docs/employee_in_house_training/18-open-post-test.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_employee_in_house_training_employee_in_house_training_open_post_test",
+            login="admin",
+        )
+
+    def test_import_questions(self):
+        """Run the import questions tour of a training.
+
+        The tour only opens the wizard and closes it again; it does not
+        upload a file.
+
+        IK: docs/employee_in_house_training/20-import-questions.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_employee_in_house_training_employee_in_house_training_import_questions",
             login="admin",
         )

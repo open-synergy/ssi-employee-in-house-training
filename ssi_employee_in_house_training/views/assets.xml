@@ -3,6 +3,24 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
     <template
+        id="assets_backend"
+        name="ssi_employee_in_house_training assets backend"
+        inherit_id="web.assets_backend"
+    >
+        <xpath expr="." position="inside">
+            <link
+                rel="stylesheet"
+                type="text/scss"
+                href="/ssi_employee_in_house_training/static/src/scss/test_page.scss"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_employee_in_house_training/static/src/js/test_page.js"
+            />
+        </xpath>
+    </template>
+
+    <template
         id="assets_tests"
         name="ssi_employee_in_house_training assets tests"
         inherit_id="web.assets_tests"
@@ -15,6 +33,10 @@
             <script
                 type="text/javascript"
                 src="/ssi_employee_in_house_training/static/tests/tours/employee_in_house_training_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_employee_in_house_training/static/tests/tours/employee_in_house_training_participant_tour.js"
             />
         </xpath>
     </template>
