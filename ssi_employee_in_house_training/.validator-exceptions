@@ -1,0 +1,2 @@
+# Exceptions accepted by the validators (validator contract section 13).
+unit-test setiap-class-test-turunan-yamltransactioncase|tests/test_employee_in_house_training_controller.py TestEmployeeInHouseTrainingController memakai HttpSavepointCase -- P7/L-19: the attendance QR route is an HTTP controller, which a YamlTransactionCase cannot request; the class follows the python-escape-hatch rule 4 in its own file

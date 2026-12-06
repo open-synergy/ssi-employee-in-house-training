@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+
+    <record id="employee_in_house_training_internal_user_rule" model="ir.rule">
+      <field name="name">employee_in_house_training - Internal User</field>
+      <field name="model_id" ref="model_employee_in_house_training" />
+      <field name="groups" eval="[(6,0,[ref('base.group_user')])]" />
+      <field name="domain_force">[("participant_ids.user_id","=",user.id)]</field>
+    </record>
+    <record id="employee_in_house_training_company_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training - Responsible to company data</field>
+      <field name="model_id" ref="model_employee_in_house_training" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_company_group')])]"
+            />
+      <field name="domain_force">[("company_id","=",user.company_id.id)]</field>
+    </record>
+    <record id="employee_in_house_training_child_company_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training - Responsible to company and all child companies data</field>
+      <field name="model_id" ref="model_employee_in_house_training" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_child_company_group')])]"
+            />
+      <field name="domain_force">[("company_id","in",user.company_ids.ids)]</field>
+    </record>
+    <record id="employee_in_house_training_all_rule" model="ir.rule">
+      <field name="name">employee_in_house_training - Responsible to all data</field>
+      <field name="model_id" ref="model_employee_in_house_training" />
+      <field name="groups" eval="[(6,0,[ref('employee_in_house_training_all')])]" />
+      <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <record id="employee_in_house_training_day_internal_user_rule" model="ir.rule">
+      <field name="name">employee_in_house_training_day - Internal User</field>
+      <field name="model_id" ref="model_employee_in_house_training_day" />
+      <field name="groups" eval="[(6,0,[ref('base.group_user')])]" />
+      <field
+                name="domain_force"
+            >[("training_id.participant_ids.user_id","=",user.id)]</field>
+    </record>
+    <record id="employee_in_house_training_day_company_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training_day - Responsible to company data</field>
+      <field name="model_id" ref="model_employee_in_house_training_day" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_company_group')])]"
+            />
+      <field
+                name="domain_force"
+            >[("training_id.company_id","=",user.company_id.id)]</field>
+    </record>
+    <record id="employee_in_house_training_day_child_company_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training_day - Responsible to company and all child companies data</field>
+      <field name="model_id" ref="model_employee_in_house_training_day" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_child_company_group')])]"
+            />
+      <field
+                name="domain_force"
+            >[("training_id.company_id","in",user.company_ids.ids)]</field>
+    </record>
+    <record id="employee_in_house_training_day_all_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training_day - Responsible to all data</field>
+      <field name="model_id" ref="model_employee_in_house_training_day" />
+      <field name="groups" eval="[(6,0,[ref('employee_in_house_training_all')])]" />
+      <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <record
+            id="employee_in_house_training_participant_internal_user_rule"
+            model="ir.rule"
+        >
+      <field name="name">employee_in_house_training_participant - Internal User</field>
+      <field name="model_id" ref="model_employee_in_house_training_participant" />
+      <field name="groups" eval="[(6,0,[ref('base.group_user')])]" />
+      <field name="domain_force">[("user_id","=",user.id)]</field>
+    </record>
+    <record id="employee_in_house_training_participant_company_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training_participant - Responsible to company data</field>
+      <field name="model_id" ref="model_employee_in_house_training_participant" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_company_group')])]"
+            />
+      <field
+                name="domain_force"
+            >[("training_id.company_id","=",user.company_id.id)]</field>
+    </record>
+    <record
+            id="employee_in_house_training_participant_child_company_rule"
+            model="ir.rule"
+        >
+      <field
+                name="name"
+            >employee_in_house_training_participant - Responsible to company and all child companies data</field>
+      <field name="model_id" ref="model_employee_in_house_training_participant" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_child_company_group')])]"
+            />
+      <field
+                name="domain_force"
+            >[("training_id.company_id","in",user.company_ids.ids)]</field>
+    </record>
+    <record id="employee_in_house_training_participant_all_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training_participant - Responsible to all data</field>
+      <field name="model_id" ref="model_employee_in_house_training_participant" />
+      <field name="groups" eval="[(6,0,[ref('employee_in_house_training_all')])]" />
+      <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <record
+            id="employee_in_house_training_attendance_internal_user_rule"
+            model="ir.rule"
+        >
+      <field name="name">employee_in_house_training_attendance - Internal User</field>
+      <field name="model_id" ref="model_employee_in_house_training_attendance" />
+      <field name="groups" eval="[(6,0,[ref('base.group_user')])]" />
+      <field name="domain_force">[("participant_id.user_id","=",user.id)]</field>
+    </record>
+    <record id="employee_in_house_training_attendance_company_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training_attendance - Responsible to company data</field>
+      <field name="model_id" ref="model_employee_in_house_training_attendance" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_company_group')])]"
+            />
+      <field
+                name="domain_force"
+            >[("participant_id.training_id.company_id","=",user.company_id.id)]</field>
+    </record>
+    <record
+            id="employee_in_house_training_attendance_child_company_rule"
+            model="ir.rule"
+        >
+      <field
+                name="name"
+            >employee_in_house_training_attendance - Responsible to company and all child companies data</field>
+      <field name="model_id" ref="model_employee_in_house_training_attendance" />
+      <field
+                name="groups"
+                eval="[(6,0,[ref('employee_in_house_training_child_company_group')])]"
+            />
+      <field
+                name="domain_force"
+            >[("participant_id.training_id.company_id","in",user.company_ids.ids)]</field>
+    </record>
+    <record id="employee_in_house_training_attendance_all_rule" model="ir.rule">
+      <field
+                name="name"
+            >employee_in_house_training_attendance - Responsible to all data</field>
+      <field name="model_id" ref="model_employee_in_house_training_attendance" />
+      <field name="groups" eval="[(6,0,[ref('employee_in_house_training_all')])]" />
+      <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+  </data>
+</odoo>

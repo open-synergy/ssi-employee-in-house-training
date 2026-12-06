@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <!-- Internal users read; the record rules limit what each one sees -->
+    <record id="employee_in_house_training_all_access" model="ir.model.access">
+      <field name="name">employee_in_house_training - all</field>
+      <field name="model_id" ref="model_employee_in_house_training" />
+      <field name="group_id" ref="base.group_user" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="employee_in_house_training_user_access" model="ir.model.access">
+      <field name="name">employee_in_house_training - user</field>
+      <field name="model_id" ref="model_employee_in_house_training" />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+
+    <record id="employee_in_house_training_day_all_access" model="ir.model.access">
+      <field name="name">employee_in_house_training_day - all</field>
+      <field name="model_id" ref="model_employee_in_house_training_day" />
+      <field name="group_id" ref="base.group_user" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="employee_in_house_training_day_user_access" model="ir.model.access">
+      <field name="name">employee_in_house_training_day - user</field>
+      <field name="model_id" ref="model_employee_in_house_training_day" />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+
+    <record
+            id="employee_in_house_training_participant_all_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_participant - all</field>
+      <field name="model_id" ref="model_employee_in_house_training_participant" />
+      <field name="group_id" ref="base.group_user" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record
+            id="employee_in_house_training_participant_user_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_participant - user</field>
+      <field name="model_id" ref="model_employee_in_house_training_participant" />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+
+    <record
+            id="employee_in_house_training_attendance_all_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_attendance - all</field>
+      <field name="model_id" ref="model_employee_in_house_training_attendance" />
+      <field name="group_id" ref="base.group_user" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record
+            id="employee_in_house_training_attendance_user_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_attendance - user</field>
+      <field name="model_id" ref="model_employee_in_house_training_attendance" />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+
+    <record
+            id="employee_in_house_training_import_participant_user_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_import_participant - user</field>
+      <field
+                name="model_id"
+                ref="model_employee_in_house_training_import_participant"
+            />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+  </data>
+</odoo>

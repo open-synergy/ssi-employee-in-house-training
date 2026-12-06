@@ -1,0 +1,52 @@
+# Copyright 2026 OpenSynergy Indonesia
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+{
+    "name": "Employee In-House Training",
+    "version": "14.0.1.0.0",
+    "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
+    "website": "https://simetri-sinergi.id",
+    "license": "AGPL-3",
+    "depends": [
+        "ssi_hr",
+        "ssi_master_data_mixin",
+        "ssi_transaction_confirm_mixin",
+        "ssi_transaction_open_mixin",
+        "ssi_transaction_done_mixin",
+        "ssi_transaction_cancel_mixin",
+        "ssi_transaction_terminate_mixin",
+        "ssi_transaction_date_duration_mixin",
+        "ssi_qr_code_mixin",
+        "web_tour",
+    ],
+    "external_dependencies": {
+        "python": ["openpyxl"],
+    },
+    "data": [
+        "security/ir_module_category/employee_in_house_training_module_category.xml",
+        "security/res_groups/employee_in_house_training_type.xml",
+        "security/res_groups/employee_in_house_training.xml",
+        "security/ir_model_access/employee_in_house_training_type.xml",
+        "security/ir_model_access/employee_in_house_training.xml",
+        "security/ir_rule/employee_in_house_training.xml",
+        "ir_sequence/employee_in_house_training.xml",
+        "sequence_template/employee_in_house_training.xml",
+        "approval_template/employee_in_house_training.xml",
+        "policy_template/employee_in_house_training.xml",
+        "data/employee_in_house_training_type_data.xml",
+        "menu.xml",
+        "views/employee_in_house_training_type_views.xml",
+        "wizards/employee_in_house_training_import_participant_views.xml",
+        "views/employee_in_house_training_views.xml",
+        "views/employee_in_house_training_participant_views.xml",
+        "reports/employee_in_house_training_qr_templates.xml",
+        "reports/employee_in_house_training_qr.xml",
+        "templates/attendance_result.xml",
+        "views/assets.xml",
+    ],
+    "demo": [],
+    "application": False,
+    "installable": True,
+    "auto_install": False,
+}

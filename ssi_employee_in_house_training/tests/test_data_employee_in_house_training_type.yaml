@@ -1,0 +1,35 @@
+scenarios:
+  - name: "In-House Training Type - Master data CRUD"
+    steps:
+      - step: "Create type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Master Type"
+          code: "EIT-MASTER"
+      - step: "Assert type created"
+        action: "assert"
+        target: "itype"
+        asserts:
+          name:
+            type: "value"
+            expected: "EIT Master Type"
+          active:
+            type: "value"
+            expected: true
+      - step: "Update type"
+        action: "write"
+        target: "itype"
+        values:
+          name: "EIT Master Type Updated"
+      - step: "Assert type updated"
+        action: "assert"
+        target: "itype"
+        asserts:
+          name:
+            type: "value"
+            expected: "EIT Master Type Updated"
+      - step: "Delete type"
+        action: "unlink"
+        target: "itype"

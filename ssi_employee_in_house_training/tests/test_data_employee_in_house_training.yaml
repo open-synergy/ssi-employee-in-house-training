@@ -1,0 +1,704 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "In-House Training - Full workflow and day generation"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-FW"
+          code: "EIT-FW"
+      - step: "Create employee emp1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT FW Employee 1"
+      - step: "Create employee emp2"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp2"
+        values:
+          name: "EIT FW Employee 2"
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-03-02"
+          date_end: "2026-03-04"
+      - step: "Add participant part1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Add participant part2"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part2"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp2.id"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Assert day_ids count"
+        action: "assert"
+        target: "training"
+        refresh: true
+        asserts:
+          day_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Assert attendance_ids count"
+        action: "assert"
+        target: "part1"
+        refresh: true
+        asserts:
+          attendance_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Assert attendance_ids count"
+        action: "assert"
+        target: "part2"
+        refresh: true
+        asserts:
+          attendance_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Call action_approve_approval"
+        action: "call"
+        target: "training"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Assert document number generated"
+        action: "assert"
+        target: "training"
+        asserts:
+          name:
+            type: "value"
+            operator: "not_equals"
+            expected: "/"
+      - step: "Call action_done"
+        action: "call"
+        target: "training"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "In-House Training - Reject and restart"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-RJ"
+          code: "EIT-RJ"
+      - step: "Create employee emp1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT RJ Employee 1"
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-04-01"
+          date_end: "2026-04-02"
+      - step: "Add participant part1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Call action_reject_approval"
+        action: "call"
+        target: "training"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+      - step: "Call action_restart"
+        action: "call"
+        target: "training"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "In-House Training - Cancel, restart and confirm again"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-CN"
+          code: "EIT-CN"
+      - step: "Create employee emp1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT CN Employee 1"
+      - step: "Create reason creason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "creason"
+        values:
+          name: "EIT creason"
+          code: "EIT-CREASON"
+          global_use: true
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-05-04"
+          date_end: "2026-05-06"
+      - step: "Add participant part1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Assert day_ids count"
+        action: "assert"
+        target: "training"
+        refresh: true
+        asserts:
+          day_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Call action_approve_approval"
+        action: "call"
+        target: "training"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Wizard base.select_cancel_reason"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "training"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: creason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Call action_restart"
+        action: "call"
+        target: "training"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Assert day_ids count"
+        action: "assert"
+        target: "training"
+        refresh: true
+        asserts:
+          day_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Assert attendance_ids count"
+        action: "assert"
+        target: "part1"
+        refresh: true
+        asserts:
+          attendance_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+  - name: "In-House Training - Terminate"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-TM"
+          code: "EIT-TM"
+      - step: "Create employee emp1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT TM Employee 1"
+      - step: "Create reason treason"
+        action: "create"
+        model: "base.terminate_reason"
+        save_as: "treason"
+        values:
+          name: "EIT treason"
+          code: "EIT-TREASON"
+          global_use: true
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-06-01"
+          date_end: "2026-06-01"
+      - step: "Add participant part1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Call action_approve_approval"
+        action: "call"
+        target: "training"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Wizard base.select_terminate_reason"
+        action: "wizard"
+        model: "base.select_terminate_reason"
+        target: "training"
+        as_user: "base.user_admin"
+        values:
+          terminate_reason_id: "REC: treason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "terminate"
+
+  - name: "In-House Training - Participant added while open"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-LP"
+          code: "EIT-LP"
+      - step: "Create employee emp1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT LP Employee 1"
+      - step: "Create employee emp2"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp2"
+        values:
+          name: "EIT LP Employee 2"
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-07-06"
+          date_end: "2026-07-08"
+      - step: "Add participant part1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Call action_approve_approval"
+        action: "call"
+        target: "training"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Add participant part2"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part2"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp2.id"
+      - step: "Assert attendance_ids count"
+        action: "assert"
+        target: "part2"
+        refresh: true
+        asserts:
+          attendance_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+  - name: "In-House Training - Attendance percentage"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-PC"
+          code: "EIT-PC"
+      - step: "Create employee emp1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT PC Employee"
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-08-03"
+          date_end: "2026-08-06"
+      - step: "Add participant part1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Find three attendance lines"
+        action: "search"
+        model: "employee_in_house_training_attendance"
+        domain: [["participant_id.employee_id.name", "=", "EIT PC Employee"]]
+        order: "date asc"
+        limit: 3
+        save_as: "first_three"
+        expect_count: 3
+      - step: "Mark three days present"
+        action: "write"
+        target: "first_three"
+        as_user: "base.user_admin"
+        values:
+          is_present: true
+      - step: "Assert 75 percent passes the threshold"
+        action: "assert"
+        target: "part1"
+        refresh: true
+        asserts:
+          present_count:
+            type: "value"
+            expected: 3
+          attendance_rate:
+            type: "value"
+            expected: 75.0
+          is_attendance_passed:
+            type: "value"
+            expected: true
+      - step: "Find first attendance line"
+        action: "search"
+        model: "employee_in_house_training_attendance"
+        domain: [["participant_id.employee_id.name", "=", "EIT PC Employee"]]
+        order: "date asc"
+        limit: 1
+        save_as: "first_line"
+        expect_count: 1
+      - step: "Correct the first day to absent"
+        action: "write"
+        target: "first_line"
+        as_user: "base.user_admin"
+        values:
+          is_present: false
+      - step: "Assert 50 percent fails the threshold"
+        action: "assert"
+        target: "part1"
+        refresh: true
+        asserts:
+          attendance_rate:
+            type: "value"
+            expected: 50.0
+          is_attendance_passed:
+            type: "value"
+            expected: false
+
+  - name: "In-House Training - Negative cases"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-NG"
+          code: "EIT-NG"
+      - step: "Create employee emp1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT NG Employee"
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-09-01"
+          date_end: "2026-09-02"
+      - step: "Add participant part1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Duplicate participant is rejected"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already a participant"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Threshold above 100 is rejected"
+        action: "create"
+        model: "employee_in_house_training"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "threshold"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-09-01"
+          date_end: "2026-09-02"
+          attendance_threshold: 120.0
+      - step: "Create a day with a fixed token"
+        action: "create"
+        model: "employee_in_house_training_day"
+        save_as: "day1"
+        values:
+          training_id: "REC: training.id"
+          date: "2026-09-01"
+          qr_token: "eit-fixed-token-negative"
+      - step: "Duplicate QR token is rejected"
+        action: "create"
+        model: "employee_in_house_training_day"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not unique"
+        values:
+          training_id: "REC: training.id"
+          date: "2026-09-02"
+          qr_token: "eit-fixed-token-negative"
+
+  - name: "In-House Training - Participant sees own records only"
+    steps:
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT Type EIT-AC"
+          code: "EIT-AC"
+      - step: "Create user a"
+        action: "create"
+        model: "res.users"
+        save_as: "user_a"
+        values:
+          name: "EIT Access User A"
+          login: "eit_access_user_a"
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+      - step: "Create employee emp_a"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_a"
+        values:
+          name: "EIT Access Employee A"
+          user_id: "REC: user_a.id"
+      - step: "Create user b"
+        action: "create"
+        model: "res.users"
+        save_as: "user_b"
+        values:
+          name: "EIT Access User B"
+          login: "eit_access_user_b"
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+      - step: "Create employee emp_b"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_b"
+        values:
+          name: "EIT Access Employee B"
+          user_id: "REC: user_b.id"
+      - step: "Create training training"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-10-05"
+          date_end: "2026-10-07"
+      - step: "Add participant part_a"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part_a"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+      - step: "Add participant part_b"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part_b"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_b.id"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Call action_approve_approval"
+        action: "call"
+        target: "training"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "User B sees only the own participant line"
+        action: "search"
+        model: "employee_in_house_training_participant"
+        domain: [["employee_id.name", "like", "EIT Access Employee"]]
+        as_user: "user_b"
+        save_as: "seen_participants"
+        expect_count: 1
+      - step: "User B sees only the own attendance lines"
+        action: "search"
+        model: "employee_in_house_training_attendance"
+        domain: [["participant_id.employee_id.name", "like", "EIT Access Employee"]]
+        as_user: "user_b"
+        save_as: "seen_attendances"
+        expect_count: 3
+      - step: "Admin sees both participant lines"
+        action: "search"
+        model: "employee_in_house_training_participant"
+        domain: [["employee_id.name", "like", "EIT Access Employee"]]
+        as_user: "base.user_admin"
+        save_as: "all_participants"
+        expect_count: 2
