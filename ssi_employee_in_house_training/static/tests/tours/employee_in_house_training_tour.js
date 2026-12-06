@@ -333,4 +333,182 @@ odoo.define("ssi_employee_in_house_training.employee_in_house_training_tour", fu
             ]
         )
     );
+
+    // IK: docs/employee_in_house_training/16-open-pre-test.md
+    tour.register(
+        "ssi_employee_in_house_training_employee_in_house_training_open_pre_test",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the In-House Trainings menu.
+            openTrainingList(),
+            // Flow 2 -- Open the record.
+            openRecordByLocation("TOUR EIT LOC OpenPre"),
+            [
+                // Flow 3 -- Click the Open Pre-Test button.
+                {
+                    content: "Click the Open Pre-Test button",
+                    trigger: ".o_statusbar_buttons button[name='action_open_pre_test']",
+                    extra_trigger: ".o_form_view",
+                },
+                // Post-Condition -- the opposite button replaces it and the
+                // flag field follows the new state.
+                {
+                    content: "The Close Pre-Test button replaces it",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_close_pre_test']",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The pre_test_open field is checked",
+                    trigger: ".o_field_widget[name='pre_test_open'] input:checked",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/employee_in_house_training/17-close-pre-test.md
+    tour.register(
+        "ssi_employee_in_house_training_employee_in_house_training_close_pre_test",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the In-House Trainings menu.
+            openTrainingList(),
+            // Flow 2 -- Open the record.
+            openRecordByLocation("TOUR EIT LOC ClosePre"),
+            [
+                // Flow 3 -- Click the Close Pre-Test button.
+                {
+                    content: "Click the Close Pre-Test button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_close_pre_test']",
+                    extra_trigger: ".o_form_view",
+                },
+                // Post-Condition -- the opposite button replaces it and the
+                // flag field follows the new state.
+                {
+                    content: "The Open Pre-Test button replaces it",
+                    trigger: ".o_statusbar_buttons button[name='action_open_pre_test']",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The pre_test_open field is cleared",
+                    trigger:
+                        ".o_field_widget[name='pre_test_open'] input:not(:checked)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/employee_in_house_training/18-open-post-test.md
+    tour.register(
+        "ssi_employee_in_house_training_employee_in_house_training_open_post_test",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the In-House Trainings menu.
+            openTrainingList(),
+            // Flow 2 -- Open the record.
+            openRecordByLocation("TOUR EIT LOC OpenPost"),
+            [
+                // Flow 3 -- Click the Open Post-Test button.
+                {
+                    content: "Click the Open Post-Test button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_open_post_test']",
+                    extra_trigger: ".o_form_view",
+                },
+                // Post-Condition -- the opposite button replaces it and the
+                // flag field follows the new state.
+                {
+                    content: "The Close Post-Test button replaces it",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_close_post_test']",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The post_test_open field is checked",
+                    trigger: ".o_field_widget[name='post_test_open'] input:checked",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/employee_in_house_training/20-import-questions.md
+    // The wizard has a file upload, so the tour only proves that it opens
+    // with its buttons and closes again; it does not upload a file.
+    tour.register(
+        "ssi_employee_in_house_training_employee_in_house_training_import_questions",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the In-House Trainings menu.
+            openTrainingList(),
+            // Flow 2 -- Open the record.
+            openRecordByLocation("TOUR EIT LOC ImportQ"),
+            [
+                // Flow 3 -- Click the Import Questions button.
+                {
+                    content: "Click the Import Questions button",
+                    trigger:
+                        ".o_statusbar_buttons button:enabled:contains('Import Questions')",
+                    extra_trigger: ".o_form_view",
+                },
+                // Flow 4 -- the wizard shows the template and import buttons.
+                {
+                    content: "Wizard has the Download Template button",
+                    trigger: ".modal-footer button[name='action_download_template']",
+                    in_modal: true,
+                    run: function () {
+                        // The download is not clicked: it has no DOM signal.
+                    },
+                },
+                {
+                    content: "Wizard has the Import button",
+                    trigger: ".modal-footer button[name='action_import']",
+                    in_modal: true,
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "Close the wizard",
+                    trigger: ".modal-footer button:contains(Cancel)",
+                    in_modal: true,
+                },
+                // Post-Condition -- the record is still shown, unchanged.
+                {
+                    content: "The record form is shown again",
+                    trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
 });

@@ -1,0 +1,1456 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: In-House Training Test - Open and close the tests
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T1
+          code: EIT-T1
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-08-03"
+          date_end: "2026-08-04"
+      - step: Open pre-test of a draft training
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        expect_error:
+          type: ValidationError
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          question: Q?
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          correct_answer: a
+      - step: Open pre-test while draft with a question
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        expect_error:
+          type: ValidationError
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: Close pre-test
+        action: call
+        target: training
+        method: action_close_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: false
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: Open post-test
+        action: call
+        target: training
+        method: action_open_post_test
+        as_user: base.user_admin
+        asserts:
+          post_test_open:
+            type: value
+            expected: true
+      - step: Close post-test
+        action: call
+        target: training
+        method: action_close_post_test
+        as_user: base.user_admin
+        asserts:
+          post_test_open:
+            type: value
+            expected: false
+      - step: Open post-test
+        action: call
+        target: training
+        method: action_open_post_test
+        as_user: base.user_admin
+        asserts:
+          post_test_open:
+            type: value
+            expected: true
+      - step: Call action_done
+        action: call
+        target: training
+        method: action_done
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: done
+          pre_test_open:
+            type: value
+            expected: false
+          post_test_open:
+            type: value
+            expected: false
+  - name: In-House Training Test - Cancel closes the tests
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T1B
+          code: EIT-T1B
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-08-03"
+          date_end: "2026-08-04"
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1?
+          option_a: A1
+          option_b: B1
+          option_c: C1
+          option_d: D1
+          correct_answer: a
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open post-test
+        action: call
+        target: training
+        method: action_open_post_test
+        as_user: base.user_admin
+        asserts:
+          post_test_open:
+            type: value
+            expected: true
+      - step: Create reason
+        action: create
+        model: base.cancel_reason
+        save_as: creason
+        values:
+          name: EIT T1B reason
+          code: EIT-T1B-CR
+          global_use: true
+      - step: Wizard base.select_cancel_reason
+        action: wizard
+        model: base.select_cancel_reason
+        target: training
+        as_user: base.user_admin
+        values:
+          cancel_reason_id: "REC: creason.id"
+        method: action_confirm
+        asserts:
+          state:
+            type: value
+            expected: cancel
+          post_test_open:
+            type: value
+            expected: false
+  - name: In-House Training Test - Answer key E needs option E
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T2
+          code: EIT-T2
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-09-03"
+          date_end: "2026-09-04"
+      - step: Create question key e without option e
+        action: create
+        model: employee_in_house_training_question
+        as_user: base.user_admin
+        expect_error:
+          type: ValidationError
+        values:
+          training_id: "REC: training.id"
+          question: Q?
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          correct_answer: e
+      - step: Create question key e with option e
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          question: Q?
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          option_e: E
+          correct_answer: e
+  - name: In-House Training Test - Score of four questions
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T3
+          code: EIT-T3
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: EIT EIT-T3 a
+          login: eit_eit-t3_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: emp_a
+        values:
+          name: EIT EIT-T3 Employee a
+          user_id: "REC: user_a.id"
+      - step: Create user b
+        action: create
+        model: res.users
+        save_as: user_b
+        values:
+          name: EIT EIT-T3 b
+          login: eit_eit-t3_b
+      - step: Create employee b
+        action: create
+        model: hr.employee
+        save_as: emp_b
+        values:
+          name: EIT EIT-T3 Employee b
+          user_id: "REC: user_b.id"
+      - step: Create user c
+        action: create
+        model: res.users
+        save_as: user_c
+        values:
+          name: EIT EIT-T3 c
+          login: eit_eit-t3_c
+      - step: Create employee c
+        action: create
+        model: hr.employee
+        save_as: emp_c
+        values:
+          name: EIT EIT-T3 Employee c
+          user_id: "REC: user_c.id"
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-10-03"
+          date_end: "2026-10-04"
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_a
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+      - step: Add participant b
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_b
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_b.id"
+      - step: Add participant c
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_c
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_c.id"
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1?
+          option_a: A1
+          option_b: B1
+          option_c: C1
+          option_d: D1
+          correct_answer: a
+      - step: Add question 2
+        action: create
+        model: employee_in_house_training_question
+        save_as: q2
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2?
+          option_a: A2
+          option_b: B2
+          option_c: C2
+          option_d: D2
+          correct_answer: a
+      - step: Add question 3
+        action: create
+        model: employee_in_house_training_question
+        save_as: q3
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3?
+          option_a: A3
+          option_b: B3
+          option_c: C3
+          option_d: D3
+          correct_answer: a
+      - step: Add question 4
+        action: create
+        model: employee_in_house_training_question
+        save_as: q4
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4?
+          option_a: A4
+          option_b: B4
+          option_c: C4
+          option_d: D4
+          correct_answer: a
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: User a answers q1 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: User a answers q2 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: User a answers q3 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - a
+      - step: User a answers q4 with b
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - b
+      - step: User a submits pre-test
+        action: call
+        target: part_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Assert pre score of a
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_score:
+            type: value
+            expected: 3.75
+      - step: Assert end time filled
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          pre_test_end_time:
+            type: value
+            operator: not_equals
+            expected: false
+      - step: User b answers q1 with a
+        action: call
+        target: part_b
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: User b answers q2 with a
+        action: call
+        target: part_b
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: User b answers q3 with b
+        action: call
+        target: part_b
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q3.id"
+          - b
+      - step: User b answers q4 with b
+        action: call
+        target: part_b
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q4.id"
+          - b
+      - step: User b submits pre-test
+        action: call
+        target: part_b
+        method: submit_test
+        as_user: user_b
+        args:
+          - pre
+      - step: Assert pre score of b
+        action: assert
+        target: part_b
+        refresh: true
+        asserts:
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_score:
+            type: value
+            expected: 2.5
+      - step: User c submits pre-test
+        action: call
+        target: part_c
+        method: submit_test
+        as_user: user_c
+        args:
+          - pre
+      - step: Assert pre score of c
+        action: assert
+        target: part_c
+        refresh: true
+        asserts:
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_score:
+            type: value
+            expected: 1.0
+  - name: In-House Training Test - Score of ten questions
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T4
+          code: EIT-T4
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: EIT EIT-T4 a
+          login: eit_eit-t4_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: emp_a
+        values:
+          name: EIT EIT-T4 Employee a
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-03"
+          date_end: "2026-11-04"
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_a
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1?
+          option_a: A1
+          option_b: B1
+          option_c: C1
+          option_d: D1
+          correct_answer: a
+      - step: Add question 2
+        action: create
+        model: employee_in_house_training_question
+        save_as: q2
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2?
+          option_a: A2
+          option_b: B2
+          option_c: C2
+          option_d: D2
+          correct_answer: a
+      - step: Add question 3
+        action: create
+        model: employee_in_house_training_question
+        save_as: q3
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3?
+          option_a: A3
+          option_b: B3
+          option_c: C3
+          option_d: D3
+          correct_answer: a
+      - step: Add question 4
+        action: create
+        model: employee_in_house_training_question
+        save_as: q4
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4?
+          option_a: A4
+          option_b: B4
+          option_c: C4
+          option_d: D4
+          correct_answer: a
+      - step: Add question 5
+        action: create
+        model: employee_in_house_training_question
+        save_as: q5
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 50
+          question: Question 5?
+          option_a: A5
+          option_b: B5
+          option_c: C5
+          option_d: D5
+          correct_answer: a
+      - step: Add question 6
+        action: create
+        model: employee_in_house_training_question
+        save_as: q6
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 60
+          question: Question 6?
+          option_a: A6
+          option_b: B6
+          option_c: C6
+          option_d: D6
+          correct_answer: a
+      - step: Add question 7
+        action: create
+        model: employee_in_house_training_question
+        save_as: q7
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 70
+          question: Question 7?
+          option_a: A7
+          option_b: B7
+          option_c: C7
+          option_d: D7
+          correct_answer: a
+      - step: Add question 8
+        action: create
+        model: employee_in_house_training_question
+        save_as: q8
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 80
+          question: Question 8?
+          option_a: A8
+          option_b: B8
+          option_c: C8
+          option_d: D8
+          correct_answer: a
+      - step: Add question 9
+        action: create
+        model: employee_in_house_training_question
+        save_as: q9
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 90
+          question: Question 9?
+          option_a: A9
+          option_b: B9
+          option_c: C9
+          option_d: D9
+          correct_answer: a
+      - step: Add question 10
+        action: create
+        model: employee_in_house_training_question
+        save_as: q10
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 100
+          question: Question 10?
+          option_a: A10
+          option_b: B10
+          option_c: C10
+          option_d: D10
+          correct_answer: a
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: User a answers q1 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: User a answers q2 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: User a answers q3 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - a
+      - step: User a answers q4 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - a
+      - step: User a answers q5 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q5.id"
+          - a
+      - step: User a answers q6 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q6.id"
+          - a
+      - step: User a answers q7 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q7.id"
+          - a
+      - step: User a answers q8 with b
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q8.id"
+          - b
+      - step: User a answers q9 with b
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q9.id"
+          - b
+      - step: User a answers q10 with b
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q10.id"
+          - b
+      - step: User a submits pre-test
+        action: call
+        target: part_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Assert pre score of a
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_score:
+            type: value
+            expected: 3.5
+  - name: In-House Training Test - Never submitted stays empty
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T5
+          code: EIT-T5
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: EIT EIT-T5 a
+          login: eit_eit-t5_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: emp_a
+        values:
+          name: EIT EIT-T5 Employee a
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-12-03"
+          date_end: "2026-12-04"
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_a
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1?
+          option_a: A1
+          option_b: B1
+          option_c: C1
+          option_d: D1
+          correct_answer: a
+      - step: Add question 2
+        action: create
+        model: employee_in_house_training_question
+        save_as: q2
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2?
+          option_a: A2
+          option_b: B2
+          option_c: C2
+          option_d: D2
+          correct_answer: a
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: User a answers q1 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Close pre-test
+        action: call
+        target: training
+        method: action_close_pre_test
+        as_user: base.user_admin
+      - step: Assert nothing submitted
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          pre_test_submitted:
+            type: value
+            expected: false
+          pre_test_score:
+            type: value
+            expected: 0.0
+  - name: In-House Training Test - No repeat and no answer when closed
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T6
+          code: EIT-T6
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: EIT EIT-T6 a
+          login: eit_eit-t6_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: emp_a
+        values:
+          name: EIT EIT-T6 Employee a
+          user_id: "REC: user_a.id"
+      - step: Create user b
+        action: create
+        model: res.users
+        save_as: user_b
+        values:
+          name: EIT EIT-T6 b
+          login: eit_eit-t6_b
+      - step: Create employee b
+        action: create
+        model: hr.employee
+        save_as: emp_b
+        values:
+          name: EIT EIT-T6 Employee b
+          user_id: "REC: user_b.id"
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-12-03"
+          date_end: "2026-12-04"
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_a
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+      - step: Add participant b
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_b
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_b.id"
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1?
+          option_a: A1
+          option_b: B1
+          option_c: C1
+          option_d: D1
+          correct_answer: a
+      - step: Add question 2
+        action: create
+        model: employee_in_house_training_question
+        save_as: q2
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2?
+          option_a: A2
+          option_b: B2
+          option_c: C2
+          option_d: D2
+          correct_answer: a
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: User a answers q1 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: User a submits pre-test
+        action: call
+        target: part_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: User a answers q1 with b
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - b
+        expect_error:
+          type: UserError
+      - step: User a submits pre-test
+        action: call
+        target: part_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+        expect_error:
+          type: UserError
+      - step: User b answers q1 with a
+        action: call
+        target: part_b
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Close pre-test
+        action: call
+        target: training
+        method: action_close_pre_test
+        as_user: base.user_admin
+      - step: User b answers q2 with a
+        action: call
+        target: part_b
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+        expect_error:
+          type: UserError
+      - step: User b submits pre-test
+        action: call
+        target: part_b
+        method: submit_test
+        as_user: user_b
+        args:
+          - pre
+        expect_error:
+          type: UserError
+  - name: In-House Training Test - Questions lock after an answer
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T7
+          code: EIT-T7
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: EIT EIT-T7 a
+          login: eit_eit-t7_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: emp_a
+        values:
+          name: EIT EIT-T7 Employee a
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-12-03"
+          date_end: "2026-12-04"
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_a
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1?
+          option_a: A1
+          option_b: B1
+          option_c: C1
+          option_d: D1
+          correct_answer: a
+      - step: Add question 2
+        action: create
+        model: employee_in_house_training_question
+        save_as: q2
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2?
+          option_a: A2
+          option_b: B2
+          option_c: C2
+          option_d: D2
+          correct_answer: a
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: User a answers q1 with a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Create question after an answer
+        action: create
+        model: employee_in_house_training_question
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+        values:
+          training_id: "REC: training.id"
+          question: Q?
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          correct_answer: a
+      - step: Write question after an answer
+        action: write
+        target: q2
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+        values:
+          question: Changed?
+      - step: Unlink question after an answer
+        action: unlink
+        target: q2
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+  - name: In-House Training Test - Participants cannot see keys or others
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        save_as: itype
+        values:
+          name: EIT Type EIT-T8
+          code: EIT-T8
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: EIT EIT-T8 a
+          login: eit_eit-t8_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: emp_a
+        values:
+          name: EIT EIT-T8 Employee a
+          user_id: "REC: user_a.id"
+      - step: Create user b
+        action: create
+        model: res.users
+        save_as: user_b
+        values:
+          name: EIT EIT-T8 b
+          login: eit_eit-t8_b
+      - step: Create employee b
+        action: create
+        model: hr.employee
+        save_as: emp_b
+        values:
+          name: EIT EIT-T8 Employee b
+          user_id: "REC: user_b.id"
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        save_as: training
+        as_user: base.user_admin
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-12-03"
+          date_end: "2026-12-04"
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_a
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+      - step: Add participant b
+        action: create
+        model: employee_in_house_training_participant
+        save_as: part_b
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_b.id"
+      - step: Add question 1
+        action: create
+        model: employee_in_house_training_question
+        save_as: q1
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1?
+          option_a: A1
+          option_b: B1
+          option_c: C1
+          option_d: D1
+          correct_answer: a
+      - step: Add question 2
+        action: create
+        model: employee_in_house_training_question
+        save_as: q2
+        as_user: base.user_admin
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2?
+          option_a: A2
+          option_b: B2
+          option_c: C2
+          option_d: D2
+          correct_answer: a
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: User b answers on the participant of a
+        action: call
+        target: part_a
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+        expect_error:
+          type: AccessError
+      - step: User b reads the answer key
+        action: call
+        target: q1
+        method: read
+        as_user: user_b
+        args:
+          - - correct_answer
+        expect_error:
+          type: AccessError

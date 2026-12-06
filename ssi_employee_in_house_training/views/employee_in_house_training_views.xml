@@ -75,6 +75,42 @@
                             groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
                             attrs="{'invisible':[('state','not in',['draft','open'])]}"
                         />
+            <button
+                            name="%(employee_in_house_training_import_question_action)d"
+                            string="Import Questions"
+                            type="action"
+                            context="{'default_training_id': id}"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':[('state','not in',['draft','open'])]}"
+                        />
+            <button
+                            name="action_open_pre_test"
+                            string="Open Pre-Test"
+                            type="object"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':['|',('state','!=','open'),('pre_test_open','=',True)]}"
+                        />
+            <button
+                            name="action_close_pre_test"
+                            string="Close Pre-Test"
+                            type="object"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':[('pre_test_open','=',False)]}"
+                        />
+            <button
+                            name="action_open_post_test"
+                            string="Open Post-Test"
+                            type="object"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':['|',('state','!=','open'),('post_test_open','=',True)]}"
+                        />
+            <button
+                            name="action_close_post_test"
+                            string="Close Post-Test"
+                            type="object"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':[('post_test_open','=',False)]}"
+                        />
           </xpath>
           <xpath expr="//div[@name='button_box']" position="inside">
             <button
@@ -84,6 +120,14 @@
                             string="Participants"
                         >
               <field name="participant_count" widget="statinfo" string="Participants" />
+            </button>
+            <button
+                            class="oe_stat_button"
+                            icon="fa-question-circle"
+                            disabled="1"
+                            string="Questions"
+                        >
+              <field name="question_count" widget="statinfo" string="Questions" />
             </button>
             <button
                             class="oe_stat_button"
@@ -106,6 +150,8 @@
             <field name="material_name" invisible="1" />
             <field name="material" filename="material_name" />
             <field name="material_url" widget="url" />
+            <field name="pre_test_open" />
+            <field name="post_test_open" />
           </xpath>
           <xpath expr="//page[@name='note']" position="before">
             <page name="participant" string="Participants">
@@ -116,6 +162,16 @@
                   <field name="present_count" />
                   <field name="attendance_rate" />
                   <field name="is_attendance_passed" />
+                  <field name="pre_test_submitted" />
+                  <field
+                                        name="pre_test_score"
+                                        attrs="{'invisible':[('pre_test_submitted','=',False)]}"
+                                    />
+                  <field name="post_test_submitted" />
+                  <field
+                                        name="post_test_score"
+                                        attrs="{'invisible':[('post_test_submitted','=',False)]}"
+                                    />
                 </tree>
                 <form>
                   <group name="participant_form" col="2">
@@ -124,6 +180,32 @@
                     <field name="present_count" />
                     <field name="attendance_rate" />
                     <field name="is_attendance_passed" />
+                  </group>
+                </form>
+              </field>
+            </page>
+            <page name="question" string="Questions">
+              <field name="question_ids" nolabel="1" colspan="4">
+                <tree editable="bottom">
+                  <field name="sequence" widget="handle" />
+                  <field name="question" />
+                  <field name="option_a" />
+                  <field name="option_b" />
+                  <field name="option_c" />
+                  <field name="option_d" />
+                  <field name="option_e" />
+                  <field name="correct_answer" />
+                </tree>
+                <form>
+                  <group name="question_form" col="2">
+                    <field name="sequence" />
+                    <field name="question" />
+                    <field name="option_a" />
+                    <field name="option_b" />
+                    <field name="option_c" />
+                    <field name="option_d" />
+                    <field name="option_e" />
+                    <field name="correct_answer" />
                   </group>
                 </form>
               </field>

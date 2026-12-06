@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 
 class EmployeeInHouseTrainingParticipant(models.Model):
@@ -71,6 +71,73 @@ class EmployeeInHouseTrainingParticipant(models.Model):
         "the activity.",
     )
 
+    pre_test_open = fields.Boolean(
+        string="Pre-Test Open",
+        related="training_id.pre_test_open",
+        help="Checked while the pre-test of the activity is open.",
+    )
+    post_test_open = fields.Boolean(
+        string="Post-Test Open",
+        related="training_id.post_test_open",
+        help="Checked while the post-test of the activity is open.",
+    )
+    pre_test_score = fields.Float(
+        string="Pre-Test Score",
+        digits=(16, 2),
+        readonly=True,
+        copy=False,
+        help="Score of the pre-test. Only meaningful once it is submitted.",
+    )
+    post_test_score = fields.Float(
+        string="Post-Test Score",
+        digits=(16, 2),
+        readonly=True,
+        copy=False,
+        help="Score of the post-test. Only meaningful once it is submitted.",
+    )
+    pre_test_start_time = fields.Datetime(
+        string="Pre-Test Start Time",
+        readonly=True,
+        copy=False,
+        help="Time when the participant first opened the pre-test.",
+    )
+    post_test_start_time = fields.Datetime(
+        string="Post-Test Start Time",
+        readonly=True,
+        copy=False,
+        help="Time when the participant first opened the post-test.",
+    )
+    pre_test_end_time = fields.Datetime(
+        string="Pre-Test End Time",
+        readonly=True,
+        copy=False,
+        help="Time when the participant submitted the pre-test.",
+    )
+    post_test_end_time = fields.Datetime(
+        string="Post-Test End Time",
+        readonly=True,
+        copy=False,
+        help="Time when the participant submitted the post-test.",
+    )
+    pre_test_submitted = fields.Boolean(
+        string="Pre-Test Submitted",
+        readonly=True,
+        copy=False,
+        help="Checked when the participant submitted the pre-test.",
+    )
+    post_test_submitted = fields.Boolean(
+        string="Post-Test Submitted",
+        readonly=True,
+        copy=False,
+        help="Checked when the participant submitted the post-test.",
+    )
+    answer_ids = fields.One2many(
+        comodel_name="employee_in_house_training_answer",
+        inverse_name="participant_id",
+        string="Answers",
+        help="Answers of the participant to the pre-test and post-test.",
+    )
+
     @api.depends(
         "attendance_ids.is_present",
         "training_id.day_ids",
@@ -130,3 +197,239 @@ class EmployeeInHouseTrainingParticipant(models.Model):
             existing = record.attendance_ids.mapped("day_id")
             for day in record.training_id.day_ids - existing:
                 obj_attendance.create({"participant_id": record.id, "day_id": day.id})
+
+    def _get_test_questions(self):
+        """Return the questions of the activity, without the answer key.
+
+        :return: ``employee_in_house_training_question`` recordset in
+            the order of the test, read with elevated rights
+        """
+        self.ensure_one()
+        return self.training_id.sudo().question_ids
+
+    def _check_test_type(self, test_type):
+        """Validate the test type argument.
+
+        :param test_type: ``pre`` or ``post``
+        :raises UserError: when the type is unknown
+        """
+        self.ensure_one()
+        if test_type not in ("pre", "post"):
+            raise UserError(
+                _(
+                    "Context: Take test\n"
+                    "Database ID: %s\n"
+                    "Problem: The test type is not valid\n"
+                    "Solution: Use the pre-test or the post-test"
+                )
+                % (self.id)
+            )
+
+    def _check_test_owner(self):
+        """Validate that the current user is the participant.
+
+        :raises AccessError: when the participant is another user
+        """
+        self.ensure_one()
+        if self.sudo().user_id != self.env.user:
+            raise AccessError(
+                _(
+                    "Context: Take test\n"
+                    "Database ID: %s\n"
+                    "Problem: The test belongs to another participant\n"
+                    "Solution: Take only your own test"
+                )
+                % (self.id)
+            )
+
+    def _check_test_available(self, test_type):
+        """Validate that the participant can answer the test now.
+
+        The current user must be the participant, the test must be
+        open and it must not be submitted yet.
+
+        :param test_type: ``pre`` or ``post``
+        :raises UserError: when the test is closed or submitted
+        """
+        self.ensure_one()
+        self._check_test_type(test_type)
+        self._check_test_owner()
+        participant = self.sudo()
+        is_open = participant.training_id["%s_test_open" % test_type]
+        if not is_open or participant["%s_test_submitted" % test_type]:
+            raise UserError(
+                _(
+                    "Context: Take test\n"
+                    "Database ID: %s\n"
+                    "Problem: The test is closed or already submitted\n"
+                    "Solution: Take the test only while it is open, once"
+                )
+                % (self.id)
+            )
+
+    def _action_start_test(self, test_type):
+        """Return the client action of the test page.
+
+        :param test_type: ``pre`` or ``post``
+        :return: ``ir.actions.client`` that opens the test page
+        """
+        self.ensure_one()
+        self._check_test_available(test_type)
+        name = _("Pre-Test") if test_type == "pre" else _("Post-Test")
+        return {
+            "type": "ir.actions.client",
+            "tag": "ssi_employee_in_house_training.test_page",
+            "name": name,
+            "params": {"participant_id": self.id, "test_type": test_type},
+        }
+
+    def action_start_pre_test(self):
+        """Open the test page of the pre-test.
+
+        :return: ``ir.actions.client`` that opens the test page
+        """
+        self.ensure_one()
+        return self._action_start_test("pre")
+
+    def action_start_post_test(self):
+        """Open the test page of the post-test.
+
+        :return: ``ir.actions.client`` that opens the test page
+        """
+        self.ensure_one()
+        return self._action_start_test("post")
+
+    def get_test_data(self, test_type):
+        """Return the questions and saved answers of a test.
+
+        The start time is filled on the first call. A submitted test is
+        returned too, so the page can show it in read mode. The answer
+        key is never part of the result.
+
+        :param test_type: ``pre`` or ``post``
+        :return: dict with ``title``, ``submitted``, ``score``,
+            ``questions`` and ``answers`` (question id to chosen option)
+        """
+        self.ensure_one()
+        self._check_test_type(test_type)
+        self._check_test_owner()
+        participant = self.sudo()
+        submitted = participant["%s_test_submitted" % test_type]
+        if not submitted:
+            self._check_test_available(test_type)
+            start_field = "%s_test_start_time" % test_type
+            if not participant[start_field]:
+                participant.write({start_field: fields.Datetime.now()})
+        questions = []
+        for question in self._get_test_questions():
+            options = [
+                {"key": "a", "label": question.option_a},
+                {"key": "b", "label": question.option_b},
+                {"key": "c", "label": question.option_c},
+                {"key": "d", "label": question.option_d},
+            ]
+            if question.option_e:
+                options.append({"key": "e", "label": question.option_e})
+            questions.append(
+                {
+                    "id": question.id,
+                    "question": question.question,
+                    "options": options,
+                }
+            )
+        obj_answer = self.env["employee_in_house_training_answer"].sudo()
+        saved = obj_answer.search(
+            [("participant_id", "=", self.id), ("test_type", "=", test_type)]
+        )
+        answers = {answer.question_id.id: answer.answer for answer in saved}
+        return {
+            "title": participant.training_id.name,
+            "submitted": submitted,
+            "score": participant["%s_test_score" % test_type] if submitted else 0.0,
+            "questions": questions,
+            "answers": answers,
+        }
+
+    def save_answer(self, test_type, question_id, answer):
+        """Save the answer of one question, replacing a previous one.
+
+        :param test_type: ``pre`` or ``post``
+        :param question_id: id of the answered question
+        :param answer: chosen option, ``a`` to ``e``
+        :return: True when the answer is saved
+        """
+        self.ensure_one()
+        self._check_test_available(test_type)
+        question = self._get_test_questions().filtered(lambda r: r.id == question_id)
+        valid = bool(question) and (
+            answer in ("a", "b", "c", "d") or (answer == "e" and question.option_e)
+        )
+        if not valid:
+            raise UserError(
+                _(
+                    "Context: Save answer\n"
+                    "Database ID: %s\n"
+                    "Problem: The question or the option is not valid\n"
+                    "Solution: Choose an option of a question of this test"
+                )
+                % (self.id)
+            )
+        existing = self.env["employee_in_house_training_answer"].search(
+            [
+                ("participant_id", "=", self.id),
+                ("test_type", "=", test_type),
+                ("question_id", "=", question.id),
+            ]
+        )
+        if existing:
+            existing.write({"answer": answer})
+        else:
+            self.env["employee_in_house_training_answer"].create(
+                {
+                    "participant_id": self.id,
+                    "question_id": question.id,
+                    "test_type": test_type,
+                    "answer": answer,
+                }
+            )
+        return True
+
+    def submit_test(self, test_type):
+        """Submit the test and compute its score.
+
+        The score is the number of correct answers times 5 divided by
+        the number of questions. A question without answer counts as
+        wrong. A score of zero or less becomes 1, and the score is not
+        rounded to a whole number.
+
+        :param test_type: ``pre`` or ``post``
+        :return: the score of the test
+        """
+        self.ensure_one()
+        self._check_test_available(test_type)
+        participant = self.sudo()
+        question_count = len(self._get_test_questions())
+        correct = (
+            self.env["employee_in_house_training_answer"]
+            .sudo()
+            .search_count(
+                [
+                    ("participant_id", "=", self.id),
+                    ("test_type", "=", test_type),
+                    ("is_correct", "=", True),
+                ]
+            )
+        )
+        result = 0.0
+        if question_count:
+            result = correct * 5.0 / question_count
+        if result <= 0:
+            result = 1.0
+        participant.write(
+            {
+                "%s_test_score" % test_type: result,
+                "%s_test_end_time" % test_type: fields.Datetime.now(),
+                "%s_test_submitted" % test_type: True,
+            }
+        )
+        return result

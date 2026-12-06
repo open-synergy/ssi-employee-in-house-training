@@ -107,5 +107,59 @@
       <field name="perm_create" eval="1" />
       <field name="perm_unlink" eval="1" />
     </record>
+    <record id="employee_in_house_training_question_all_access" model="ir.model.access">
+      <field name="name">employee_in_house_training_question - all</field>
+      <field name="model_id" ref="model_employee_in_house_training_question" />
+      <field name="group_id" ref="base.group_user" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record
+            id="employee_in_house_training_question_user_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_question - user</field>
+      <field name="model_id" ref="model_employee_in_house_training_question" />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+    <record
+            id="employee_in_house_training_answer_participant_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_answer - participant</field>
+      <field name="model_id" ref="model_employee_in_house_training_answer" />
+      <field name="group_id" ref="base.group_user" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="employee_in_house_training_answer_user_access" model="ir.model.access">
+      <field name="name">employee_in_house_training_answer - user</field>
+      <field name="model_id" ref="model_employee_in_house_training_answer" />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+    <record
+            id="employee_in_house_training_import_question_user_access"
+            model="ir.model.access"
+        >
+      <field name="name">employee_in_house_training_import_question - user</field>
+      <field name="model_id" ref="model_employee_in_house_training_import_question" />
+      <field name="group_id" ref="employee_in_house_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
   </data>
 </odoo>

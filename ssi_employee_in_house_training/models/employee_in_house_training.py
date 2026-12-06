@@ -182,6 +182,34 @@ class EmployeeInHouseTraining(models.Model):
         compute="_compute_day_count",
         help="Number of training days of the activity.",
     )
+    question_ids = fields.One2many(
+        comodel_name="employee_in_house_training_question",
+        inverse_name="training_id",
+        string="Questions",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Question bank used by the pre-test and the post-test.",
+    )
+    question_count = fields.Integer(
+        string="Question Count",
+        compute="_compute_question_count",
+        help="Number of questions in the question bank.",
+    )
+    pre_test_open = fields.Boolean(
+        string="Pre-Test Open",
+        readonly=True,
+        copy=False,
+        help="Checked while participants can take the pre-test.",
+    )
+    post_test_open = fields.Boolean(
+        string="Post-Test Open",
+        readonly=True,
+        copy=False,
+        help="Checked while participants can take the post-test.",
+    )
 
     @api.depends("participant_ids")
     def _compute_participant_count(self):
@@ -196,6 +224,33 @@ class EmployeeInHouseTraining(models.Model):
         for record in self:
             result = len(record.day_ids)
             record.day_count = result
+
+    @api.depends("question_ids")
+    def _compute_question_count(self):
+        """Count the questions of the question bank."""
+        for record in self:
+            result = len(record.question_ids)
+            record.question_count = result
+
+    @api.constrains("pre_test_open", "post_test_open")
+    def _check_test_open(self):
+        """Validate that a test is only open on a running activity.
+
+        A test can be open only while the activity is on progress and
+        the question bank has at least one question.
+        """
+        for record in self:
+            is_open = record.pre_test_open or record.post_test_open
+            if is_open and (record.state != "open" or not record.question_ids):
+                error_message = _(
+                    "Context: Open test\n"
+                    "Database ID: %s\n"
+                    "Problem: The activity is not on progress or has no "
+                    "question\n"
+                    "Solution: Add questions and open the test while the "
+                    "activity is on progress"
+                ) % (record.id)
+                raise ValidationError(error_message)
 
     @api.constrains("attendance_threshold")
     def _check_attendance_threshold(self):
@@ -252,3 +307,65 @@ class EmployeeInHouseTraining(models.Model):
         outdated = self.day_ids.filtered(lambda r: r.date not in dates)
         outdated.unlink()
         self.participant_ids._sync_attendances()
+
+    def _has_answer(self):
+        """Check whether any participant answered a question.
+
+        :return: True when at least one answer exists for the activity
+        """
+        self.ensure_one()
+        obj_answer = self.env["employee_in_house_training_answer"].sudo()
+        criteria = [("participant_id.training_id", "=", self.id)]
+        return obj_answer.search_count(criteria) > 0
+
+    def _set_test_open(self, test_type, value):
+        """Open or close one test of the activity.
+
+        :param test_type: ``pre`` or ``post``
+        :param value: True to open the test, False to close it
+        """
+        self.ensure_one()
+        self.write({"%s_test_open" % test_type: value})
+
+    def action_open_pre_test(self):
+        """Open the pre-test so participants can take it."""
+        for record in self:
+            record._set_test_open("pre", True)
+
+    def action_close_pre_test(self):
+        """Close the pre-test."""
+        for record in self:
+            record._set_test_open("pre", False)
+
+    def action_open_post_test(self):
+        """Open the post-test so participants can take it."""
+        for record in self:
+            record._set_test_open("post", True)
+
+    def action_close_post_test(self):
+        """Close the post-test."""
+        for record in self:
+            record._set_test_open("post", False)
+
+    def _close_tests(self):
+        """Close both tests of the activity."""
+        self.ensure_one()
+        self.write({"pre_test_open": False, "post_test_open": False})
+
+    @ssi_decorator.post_done_action()
+    def _01_close_tests_on_done(self):
+        """Close both tests when the activity is done."""
+        self.ensure_one()
+        self._close_tests()
+
+    @ssi_decorator.post_cancel_action()
+    def _01_close_tests_on_cancel(self):
+        """Close both tests when the activity is cancelled."""
+        self.ensure_one()
+        self._close_tests()
+
+    @ssi_decorator.post_terminate_action()
+    def _01_close_tests_on_terminate(self):
+        """Close both tests when the activity is terminated."""
+        self.ensure_one()
+        self._close_tests()

@@ -7,7 +7,8 @@ Employee In-House Training
 ==========================
 
 Organization of in-house training activities by the company: schedule, daily
-attendance by QR code and participant import. It stands alone and does not depend on
+attendance by QR code, participant import, and pre-test and post-test with
+a question bank that can be imported from Excel. It stands alone and does not depend on
 the school, survey, website or event modules.
 
 
@@ -39,6 +40,17 @@ Employee In-House Training
 * `Reset Document Number - Employee In-House Training <docs/employee_in_house_training/13-reset-number.html>`_
 * `Import Participants - Employee In-House Training <docs/employee_in_house_training/14-import-participants.html>`_
 * `Print Attendance QR - Employee In-House Training <docs/employee_in_house_training/15-print-qr.html>`_
+* `Open Pre-Test - Employee In-House Training <docs/employee_in_house_training/16-open-pre-test.html>`_
+* `Close Pre-Test - Employee In-House Training <docs/employee_in_house_training/17-close-pre-test.html>`_
+* `Open Post-Test - Employee In-House Training <docs/employee_in_house_training/18-open-post-test.html>`_
+* `Close Post-Test - Employee In-House Training <docs/employee_in_house_training/19-close-post-test.html>`_
+* `Import Questions - Employee In-House Training <docs/employee_in_house_training/20-import-questions.html>`_
+
+Employee In-House Training Participant
+--------------------------------------
+
+* `Take Pre-Test - Employee In-House Training Participant <docs/employee_in_house_training_participant/01-take-pre-test.html>`_
+* `Take Post-Test - Employee In-House Training Participant <docs/employee_in_house_training_participant/02-take-post-test.html>`_
 
 
 Installation

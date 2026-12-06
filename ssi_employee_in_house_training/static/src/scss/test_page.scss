@@ -1,0 +1,25 @@
+// Copyright 2026 PT. Simetri Sinergi Indonesia
+// License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+.o_eit_test_page {
+    padding: 16px 24px;
+    overflow: auto;
+    max-width: 900px;
+
+    .o_eit_question {
+        margin-bottom: 12px;
+    }
+
+    .o_eit_option_row label {
+        cursor: pointer;
+        font-weight: normal;
+    }
+
+    .o_eit_option_key {
+        font-weight: bold;
+    }
+
+    .o_eit_submit {
+        margin: 12px 0 24px;
+    }
+}
