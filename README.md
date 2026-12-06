@@ -22,7 +22,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_employee_in_house_training](ssi_employee_in_house_training/) | 14.0.1.2.1 |  | Employee In-House Training
-[ssi_employee_in_house_training_operating_unit](ssi_employee_in_house_training_operating_unit/) | 14.0.1.0.2 |  | Employee In-House Training + Operating Unit
+[ssi_employee_in_house_training_operating_unit](ssi_employee_in_house_training_operating_unit/) | 14.0.1.0.3 |  | Employee In-House Training + Operating Unit
 
 [//]: # (end addons)
 
