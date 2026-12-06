@@ -37,6 +37,13 @@
                             class="oe_highlight"
                             attrs="{'invisible':['|',('post_test_open','=',False),('post_test_submitted','=',True)]}"
                         />
+            <button
+                            name="action_start_evaluation"
+                            string="Fill Evaluation"
+                            type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible':['|',('evaluation_open','=',False),('evaluation_submitted','=',True)]}"
+                        />
           </header>
           <sheet>
             <group name="main" col="2">
@@ -57,6 +64,12 @@
               <field
                                 name="post_test_score"
                                 attrs="{'invisible':[('post_test_submitted','=',False)]}"
+                            />
+              <field name="evaluation_open" invisible="1" />
+              <field name="evaluation_submitted" />
+              <field
+                                name="evaluation_score"
+                                attrs="{'invisible':[('evaluation_submitted','=',False)]}"
                             />
             </group>
             <field name="attendance_ids" nolabel="1" colspan="4">

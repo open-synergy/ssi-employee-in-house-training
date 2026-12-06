@@ -1,0 +1,1762 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: In-House Training Evaluation - Initial data
+    steps:
+      - step: Search the sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - code
+            - in
+            - &id001
+              - TRAINER
+              - MATERIAL
+              - FACILITY
+              - SPECIAL
+        save_as: secs
+        expect_count: 4
+      - step: Search the items
+        action: search
+        model: employee_in_house_training_evaluation_item
+        domain:
+          - - section_id.code
+            - in
+            - *id001
+        save_as: items
+        expect_count: 23
+      - step: Search the rating items
+        action: search
+        model: employee_in_house_training_evaluation_item
+        domain:
+          - - section_id.code
+            - in
+            - *id001
+          - - item_type
+            - "="
+            - rating
+        save_as: rating_items
+        expect_count: 18
+      - step: Search the text items
+        action: search
+        model: employee_in_house_training_evaluation_item
+        domain:
+          - - section_id.code
+            - in
+            - *id001
+          - - item_type
+            - "="
+            - text
+        save_as: text_items
+        expect_count: 5
+  - name: In-House Training Evaluation - Master data CRUD
+    steps:
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL M sec a
+          code: EVM-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL M item a1
+          code: EVM-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Assert item
+        action: assert
+        target: it_a1
+        refresh: true
+        asserts:
+          item_type:
+            type: value
+            expected: rating
+          active:
+            type: value
+            expected: true
+      - step: Archive item
+        action: write
+        target: it_a1
+        values:
+          active: false
+      - step: Assert item archived
+        action: assert
+        target: it_a1
+        refresh: true
+        asserts:
+          active:
+            type: value
+            expected: false
+      - step: Rename section
+        action: write
+        target: sec_a
+        values:
+          name: EVAL M renamed
+      - step: Assert section renamed
+        action: assert
+        target: sec_a
+        refresh: true
+        asserts:
+          name:
+            type: value
+            expected: EVAL M renamed
+  - name: In-House Training Evaluation - Open, close and done
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type OC
+          code: EVAL-OC
+        save_as: itype
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-02"
+        save_as: training
+        as_user: base.user_admin
+      - step: Open evaluation of a draft training
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        expect_error:
+          type: ValidationError
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Open evaluation of a confirmed training
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        expect_error:
+          type: ValidationError
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: Close evaluation
+        action: call
+        target: training
+        method: action_close_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: false
+      - step: Open evaluation again
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: Call action_done
+        action: call
+        target: training
+        method: action_done
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: done
+          evaluation_open:
+            type: value
+            expected: false
+  - name: In-House Training Evaluation - Cancel closes the evaluation
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type OD
+          code: EVAL-OD
+        save_as: itype
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-02"
+        save_as: training
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: Create reason
+        action: create
+        model: base.cancel_reason
+        values:
+          name: EVAL OD reason
+          code: EVAL-OD-CR
+          global_use: true
+        save_as: creason
+      - step: Wizard base.select_cancel_reason
+        action: wizard
+        model: base.select_cancel_reason
+        target: training
+        as_user: base.user_admin
+        values:
+          cancel_reason_id: "REC: creason.id"
+        method: action_confirm
+        asserts:
+          state:
+            type: value
+            expected: cancel
+          evaluation_open:
+            type: value
+            expected: false
+  - name: In-House Training Evaluation - Terminate closes the evaluation
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type OT
+          code: EVAL-OT
+        save_as: itype
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-02"
+        save_as: training
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: Create reason
+        action: create
+        model: base.terminate_reason
+        values:
+          name: EVAL OT reason
+          code: EVAL-OT-TR
+          global_use: true
+        save_as: treason
+      - step: Wizard base.select_terminate_reason
+        action: wizard
+        model: base.select_terminate_reason
+        target: training
+        as_user: base.user_admin
+        values:
+          terminate_reason_id: "REC: treason.id"
+        method: action_confirm
+        asserts:
+          state:
+            type: value
+            expected: terminate
+          evaluation_open:
+            type: value
+            expected: false
+  - name: In-House Training Evaluation - Score is the average of the section averages
+    steps:
+      - step: Search active sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - active
+            - "="
+            - true
+        save_as: old_sections
+      - step: Archive the existing sections
+        action: write
+        target: old_sections
+        values:
+          active: false
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL F1 sec a
+          code: EVF1-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create section b
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL F1 sec b
+          code: EVF1-S-b
+          sequence: 20
+        save_as: sec_b
+      - step: Create section c
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL F1 sec c
+          code: EVF1-S-c
+          sequence: 30
+        save_as: sec_c
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F1 item a1
+          code: EVF1-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Create item a2
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F1 item a2
+          code: EVF1-I-a2
+          section_id: "REC: sec_a.id"
+          sequence: 20
+          item_type: rating
+        save_as: it_a2
+      - step: Create item b1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F1 item b1
+          code: EVF1-I-b1
+          section_id: "REC: sec_b.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_b1
+      - step: Create item b2
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F1 item b2
+          code: EVF1-I-b2
+          section_id: "REC: sec_b.id"
+          sequence: 20
+          item_type: rating
+        save_as: it_b2
+      - step: Create item b3
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F1 item b3
+          code: EVF1-I-b3
+          section_id: "REC: sec_b.id"
+          sequence: 30
+          item_type: text
+        save_as: it_b3
+      - step: Create item c1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F1 item c1
+          code: EVF1-I-c1
+          section_id: "REC: sec_c.id"
+          sequence: 10
+          item_type: text
+        save_as: it_c1
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type F1
+          code: EVAL-F1
+        save_as: itype
+      - step: Create user a
+        action: create
+        model: res.users
+        values:
+          name: EVAL F1 a
+          login: eval_F1_a
+        save_as: user_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL F1 Employee a
+          user_id: "REC: user_a.id"
+        save_as: emp_a
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+        save_as: training
+        as_user: base.user_admin
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+        save_as: part_a
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: User a answers a1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 4
+          - false
+      - step: User a answers a2
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a2.id"
+          - 5
+          - false
+      - step: User a answers b1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_b1.id"
+          - 3
+          - false
+      - step: User a answers b2
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_b2.id"
+          - 3
+          - false
+      - step: User a answers b3
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_b3.id"
+          - 0
+          - Fine
+      - step: User a answers c1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_c1.id"
+          - 0
+          - Note
+      - step: User a submits evaluation
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+      - step: Assert evaluation score
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          evaluation_submitted:
+            type: value
+            expected: true
+          evaluation_score:
+            type: value
+            expected: 3.75
+  - name: In-House Training Evaluation - Score is not the average of all items
+    steps:
+      - step: Search active sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - active
+            - "="
+            - true
+        save_as: old_sections
+      - step: Archive the existing sections
+        action: write
+        target: old_sections
+        values:
+          active: false
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL F2 sec a
+          code: EVF2-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create section b
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL F2 sec b
+          code: EVF2-S-b
+          sequence: 20
+        save_as: sec_b
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F2 item a1
+          code: EVF2-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Create item a2
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F2 item a2
+          code: EVF2-I-a2
+          section_id: "REC: sec_a.id"
+          sequence: 20
+          item_type: rating
+        save_as: it_a2
+      - step: Create item a3
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F2 item a3
+          code: EVF2-I-a3
+          section_id: "REC: sec_a.id"
+          sequence: 30
+          item_type: rating
+        save_as: it_a3
+      - step: Create item a4
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F2 item a4
+          code: EVF2-I-a4
+          section_id: "REC: sec_a.id"
+          sequence: 40
+          item_type: rating
+        save_as: it_a4
+      - step: Create item b1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL F2 item b1
+          code: EVF2-I-b1
+          section_id: "REC: sec_b.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_b1
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type F2
+          code: EVAL-F2
+        save_as: itype
+      - step: Create user a
+        action: create
+        model: res.users
+        values:
+          name: EVAL F2 a
+          login: eval_F2_a
+        save_as: user_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL F2 Employee a
+          user_id: "REC: user_a.id"
+        save_as: emp_a
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+        save_as: training
+        as_user: base.user_admin
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+        save_as: part_a
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: User a answers a1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 1
+          - false
+      - step: User a answers a2
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a2.id"
+          - 2
+          - false
+      - step: User a answers a3
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a3.id"
+          - 3
+          - false
+      - step: User a answers a4
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a4.id"
+          - 4
+          - false
+      - step: User a answers b1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_b1.id"
+          - 5
+          - false
+      - step: User a submits evaluation
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+      - step: Assert evaluation score
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          evaluation_score:
+            type: value
+            expected: 3.75
+  - name: In-House Training Evaluation - Every item must be answered
+    steps:
+      - step: Search active sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - active
+            - "="
+            - true
+        save_as: old_sections
+      - step: Archive the existing sections
+        action: write
+        target: old_sections
+        values:
+          active: false
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL C sec a
+          code: EVC-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL C item a1
+          code: EVC-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Create item a2
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL C item a2
+          code: EVC-I-a2
+          section_id: "REC: sec_a.id"
+          sequence: 20
+          item_type: rating
+        save_as: it_a2
+      - step: Create item t1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL C item t1
+          code: EVC-I-t1
+          section_id: "REC: sec_a.id"
+          sequence: 30
+          item_type: text
+        save_as: it_t1
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type C
+          code: EVAL-C
+        save_as: itype
+      - step: Create user a
+        action: create
+        model: res.users
+        values:
+          name: EVAL C a
+          login: eval_C_a
+        save_as: user_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL C Employee a
+          user_id: "REC: user_a.id"
+        save_as: emp_a
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+        save_as: training
+        as_user: base.user_admin
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+        save_as: part_a
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: User a answers a1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 4
+          - false
+      - step: Submit with an unanswered item
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+        expect_error:
+          type: UserError
+      - step: User a answers a2
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a2.id"
+          - 5
+          - false
+      - step: User a saves an empty text
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_t1.id"
+          - 0
+          - ""
+      - step: Submit with an empty text
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+        expect_error:
+          type: UserError
+      - step: User a saves a text
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_t1.id"
+          - 0
+          - Done
+      - step: Submit complete evaluation
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+      - step: Assert submitted
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          evaluation_submitted:
+            type: value
+            expected: true
+          evaluation_score:
+            type: value
+            expected: 4.5
+  - name: In-House Training Evaluation - Guards of the answers
+    steps:
+      - step: Search active sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - active
+            - "="
+            - true
+        save_as: old_sections
+      - step: Archive the existing sections
+        action: write
+        target: old_sections
+        values:
+          active: false
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL G sec a
+          code: EVG-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL G item a1
+          code: EVG-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Create item t1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL G item t1
+          code: EVG-I-t1
+          section_id: "REC: sec_a.id"
+          sequence: 20
+          item_type: text
+        save_as: it_t1
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type G
+          code: EVAL-G
+        save_as: itype
+      - step: Create user a
+        action: create
+        model: res.users
+        values:
+          name: EVAL G a
+          login: eval_G_a
+        save_as: user_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL G Employee a
+          user_id: "REC: user_a.id"
+        save_as: emp_a
+      - step: Create user b
+        action: create
+        model: res.users
+        values:
+          name: EVAL G b
+          login: eval_G_b
+        save_as: user_b
+      - step: Create employee b
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL G Employee b
+          user_id: "REC: user_b.id"
+        save_as: emp_b
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+        save_as: training
+        as_user: base.user_admin
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+        save_as: part_a
+        as_user: base.user_admin
+      - step: Add participant b
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_b.id"
+        save_as: part_b
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: User a rates 6
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 6
+          - false
+        expect_error:
+          type: ValidationError
+      - step: User a rates 0
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 0
+          - false
+        expect_error:
+          type: ValidationError
+      - step: User a answers a1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 4
+          - false
+      - step: User a answers t1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_t1.id"
+          - 0
+          - Text
+      - step: Direct answer with a rating on a text item
+        action: create
+        model: employee_in_house_training_evaluation_answer
+        values:
+          participant_id: "REC: part_b.id"
+          item_id: "REC: it_t1.id"
+          rating: 3
+        expect_error:
+          type: ValidationError
+        as_user: base.user_admin
+      - step: Direct answer 1
+        action: create
+        model: employee_in_house_training_evaluation_answer
+        values:
+          participant_id: "REC: part_b.id"
+          item_id: "REC: it_a1.id"
+          rating: 3
+        save_as: dup1
+        as_user: base.user_admin
+      - step: Direct duplicated answer
+        action: create
+        model: employee_in_house_training_evaluation_answer
+        values:
+          participant_id: "REC: part_b.id"
+          item_id: "REC: it_a1.id"
+          rating: 2
+        expect_error:
+          type: ValidationError
+        as_user: base.user_admin
+      - step: User a submits evaluation
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+      - step: Answer after submit
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 2
+          - false
+        expect_error:
+          type: UserError
+      - step: Submit again
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+        expect_error:
+          type: UserError
+      - step: Start the evaluation again
+        action: call
+        target: part_a
+        method: action_start_evaluation
+        as_user: user_a
+        expect_error:
+          type: UserError
+      - step: Search answer of a
+        action: search
+        model: employee_in_house_training_evaluation_answer
+        domain:
+          - - participant_id
+            - "="
+            - "REC: part_a.id"
+          - - item_id
+            - "="
+            - "REC: it_a1.id"
+        save_as: ans_a
+        expect_count: 1
+      - step: Write a submitted answer
+        action: write
+        target: ans_a
+        values:
+          rating: 1
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+      - step: Close evaluation
+        action: call
+        target: training
+        method: action_close_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: false
+      - step: Answer when closed
+        action: call
+        target: part_b
+        method: save_evaluation_answer
+        as_user: user_b
+        args:
+          - "REC: it_t1.id"
+          - 0
+          - Late
+        expect_error:
+          type: UserError
+      - step: Start the evaluation when closed
+        action: call
+        target: part_b
+        method: action_start_evaluation
+        as_user: user_b
+        expect_error:
+          type: UserError
+      - step: Direct answer when closed with default participant
+        action: create
+        model: employee_in_house_training_evaluation_answer
+        values:
+          item_id: "REC: it_t1.id"
+          text: Late
+        context:
+          default_participant_id: "REC: part_b.id"
+        expect_error:
+          type: UserError
+        as_user: base.user_admin
+  - name: In-House Training Evaluation - Participants cannot touch others
+    steps:
+      - step: Search active sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - active
+            - "="
+            - true
+        save_as: old_sections
+      - step: Archive the existing sections
+        action: write
+        target: old_sections
+        values:
+          active: false
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL A sec a
+          code: EVA-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL A item a1
+          code: EVA-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type A
+          code: EVAL-A
+        save_as: itype
+      - step: Create user a
+        action: create
+        model: res.users
+        values:
+          name: EVAL A a
+          login: eval_A_a
+        save_as: user_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL A Employee a
+          user_id: "REC: user_a.id"
+        save_as: emp_a
+      - step: Create user b
+        action: create
+        model: res.users
+        values:
+          name: EVAL A b
+          login: eval_A_b
+        save_as: user_b
+      - step: Create employee b
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL A Employee b
+          user_id: "REC: user_b.id"
+        save_as: emp_b
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+        save_as: training
+        as_user: base.user_admin
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+        save_as: part_a
+        as_user: base.user_admin
+      - step: Add participant b
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_b.id"
+        save_as: part_b
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: User a answers a1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 4
+          - false
+      - step: User b answers
+        action: call
+        target: part_b
+        method: save_evaluation_answer
+        as_user: user_b
+        args:
+          - "REC: it_a1.id"
+          - 5
+          - false
+      - step: Search answers
+        action: search
+        model: employee_in_house_training_evaluation_answer
+        domain:
+          - - participant_id
+            - "="
+            - "REC: part_a.id"
+        save_as: ans_a
+        expect_count: 1
+      - step: User b saves on the participant of a
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_b
+        args:
+          - "REC: it_a1.id"
+          - 3
+          - false
+        expect_error:
+          type: AccessError
+      - step: User b starts the evaluation of a
+        action: call
+        target: part_a
+        method: action_start_evaluation
+        as_user: user_b
+        expect_error:
+          type: AccessError
+      - step: User b reads the answer of a
+        action: call
+        target: ans_a
+        method: read
+        as_user: user_b
+        args:
+          - - rating
+        expect_error:
+          type: AccessError
+      - step: User b reads the score of a
+        action: call
+        target: part_a
+        method: read
+        as_user: user_b
+        args:
+          - - evaluation_score
+        expect_error:
+          type: AccessError
+      - step: User b submits the participant of a
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_b
+        expect_error:
+          type: AccessError
+  - name: In-House Training Evaluation - Average of the submitted evaluations
+    steps:
+      - step: Search active sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - active
+            - "="
+            - true
+        save_as: old_sections
+      - step: Archive the existing sections
+        action: write
+        target: old_sections
+        values:
+          active: false
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL V sec a
+          code: EVV-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL V item a1
+          code: EVV-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type V
+          code: EVAL-V
+        save_as: itype
+      - step: Create user a
+        action: create
+        model: res.users
+        values:
+          name: EVAL V a
+          login: eval_V_a
+        save_as: user_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL V Employee a
+          user_id: "REC: user_a.id"
+        save_as: emp_a
+      - step: Create user b
+        action: create
+        model: res.users
+        values:
+          name: EVAL V b
+          login: eval_V_b
+        save_as: user_b
+      - step: Create employee b
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL V Employee b
+          user_id: "REC: user_b.id"
+        save_as: emp_b
+      - step: Create user c
+        action: create
+        model: res.users
+        values:
+          name: EVAL V c
+          login: eval_V_c
+        save_as: user_c
+      - step: Create employee c
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL V Employee c
+          user_id: "REC: user_c.id"
+        save_as: emp_c
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+        save_as: training
+        as_user: base.user_admin
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+        save_as: part_a
+        as_user: base.user_admin
+      - step: Add participant b
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_b.id"
+        save_as: part_b
+        as_user: base.user_admin
+      - step: Add participant c
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_c.id"
+        save_as: part_c
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: User a answers a1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 5
+          - false
+      - step: User a submits
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+      - step: User b answers a1
+        action: call
+        target: part_b
+        method: save_evaluation_answer
+        as_user: user_b
+        args:
+          - "REC: it_a1.id"
+          - 3
+          - false
+      - step: User b submits
+        action: call
+        target: part_b
+        method: submit_evaluation
+        as_user: user_b
+      - step: Assert averages
+        action: assert
+        target: training
+        refresh: true
+        asserts:
+          average_evaluation_score:
+            type: value
+            expected: 4.0
+          average_pre_test_score:
+            type: value
+            expected: 0.0
+          average_attendance_rate:
+            type: value
+            expected: 0.0
+  - name: In-House Training Evaluation - Archived items are not evaluated
+    steps:
+      - step: Search active sections
+        action: search
+        model: employee_in_house_training_evaluation_section
+        domain:
+          - - active
+            - "="
+            - true
+        save_as: old_sections
+      - step: Archive the existing sections
+        action: write
+        target: old_sections
+        values:
+          active: false
+      - step: Create section a
+        action: create
+        model: employee_in_house_training_evaluation_section
+        values:
+          name: EVAL R sec a
+          code: EVR-S-a
+          sequence: 10
+        save_as: sec_a
+      - step: Create item a1
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL R item a1
+          code: EVR-I-a1
+          section_id: "REC: sec_a.id"
+          sequence: 10
+          item_type: rating
+        save_as: it_a1
+      - step: Create item a2
+        action: create
+        model: employee_in_house_training_evaluation_item
+        values:
+          name: EVAL R item a2
+          code: EVR-I-a2
+          section_id: "REC: sec_a.id"
+          sequence: 20
+          item_type: rating
+        save_as: it_a2
+      - step: Archive a2
+        action: write
+        target: it_a2
+        values:
+          active: false
+      - step: Create training type
+        action: create
+        model: employee_in_house_training_type
+        values:
+          name: EVAL type R
+          code: EVAL-R
+        save_as: itype
+      - step: Create user a
+        action: create
+        model: res.users
+        values:
+          name: EVAL R a
+          login: eval_R_a
+        save_as: user_a
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        values:
+          name: EVAL R Employee a
+          user_id: "REC: user_a.id"
+        save_as: emp_a
+      - step: Create training
+        action: create
+        model: employee_in_house_training
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+        save_as: training
+        as_user: base.user_admin
+      - step: Add participant a
+        action: create
+        model: employee_in_house_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_a.id"
+        save_as: part_a
+        as_user: base.user_admin
+      - step: Call action_confirm
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Call action_approve_approval
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Open evaluation
+        action: call
+        target: training
+        method: action_open_evaluation
+        as_user: base.user_admin
+        asserts:
+          evaluation_open:
+            type: value
+            expected: true
+      - step: User a answers a1
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a1.id"
+          - 4
+          - false
+      - step: Answer an archived item
+        action: call
+        target: part_a
+        method: save_evaluation_answer
+        as_user: user_a
+        args:
+          - "REC: it_a2.id"
+          - 4
+          - false
+        expect_error:
+          type: UserError
+      - step: Submit without the archived item
+        action: call
+        target: part_a
+        method: submit_evaluation
+        as_user: user_a
+      - step: Assert score
+        action: assert
+        target: part_a
+        refresh: true
+        asserts:
+          evaluation_score:
+            type: value
+            expected: 4.0

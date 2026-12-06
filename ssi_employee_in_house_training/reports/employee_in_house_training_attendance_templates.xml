@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <template id="employee_in_house_training_attendance">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.basic_layout">
+          <t t-set="data" t-value="o._get_attendance_report_data()" />
+          <div class="page">
+            <h2>Attendance Report</h2>
+            <table class="table table-sm">
+              <tr>
+                <td><b>Number</b></td>
+                <td><span t-field="o.name" /></td>
+                <td><b>Type</b></td>
+                <td><span t-field="o.type_id" /></td>
+              </tr>
+              <tr>
+                <td><b>Period</b></td>
+                <td>
+                  <span t-field="o.date_start" /> - <span t-field="o.date_end" />
+                </td>
+                <td><b>Location</b></td>
+                <td><span t-field="o.location" /></td>
+              </tr>
+              <tr>
+                <td><b>Trainers</b></td>
+                <td><span
+                                        t-esc="', '.join(o.trainer_partner_ids.mapped('name'))"
+                                    /></td>
+                <td><b>Attendance Threshold (%)</b></td>
+                <td><span t-esc="'%.2f' % o.attendance_threshold" /></td>
+              </tr>
+            </table>
+            <table class="table table-sm table-bordered">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <t t-foreach="data['days']" t-as="day">
+                    <th><span t-field="day.date" /></th>
+                  </t>
+                  <th>Present</th>
+                  <th>Attendance (%)</th>
+                  <th>Passed</th>
+                  <th>Pre-Test</th>
+                  <th>Post-Test</th>
+                  <th>Evaluation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-foreach="data['rows']" t-as="row">
+                  <tr>
+                    <td>
+                      <span t-esc="row['employee']" />
+                      <t t-if="row['is_not_planned']"> (not invited)</t>
+                    </td>
+                    <t t-foreach="row['marks']" t-as="mark">
+                      <td><t t-if="mark">Yes</t><t t-else="">No</t></td>
+                    </t>
+                    <td><span t-esc="row['present_count']" /></td>
+                    <td><span t-esc="'%.2f' % row['attendance_rate']" /></td>
+                    <td>
+                      <t t-if="row['is_attendance_passed']">Yes</t>
+                      <t t-else="">No</t>
+                    </td>
+                    <t t-foreach="['pre_test', 'post_test', 'evaluation']" t-as="kind">
+                      <td>
+                        <t t-if="row[kind] is not None">
+                          <span t-esc="'%.2f' % row[kind]" />
+                        </t>
+                      </td>
+                    </t>
+                  </tr>
+                </t>
+                <tr>
+                  <td t-att-colspan="len(data['days']) + 2"><b>Average</b></td>
+                  <td><b t-esc="'%.2f' % data['average']['attendance_rate']" /></td>
+                  <td />
+                  <td><b t-esc="'%.2f' % data['average']['pre_test']" /></td>
+                  <td><b t-esc="'%.2f' % data['average']['post_test']" /></td>
+                  <td><b t-esc="'%.2f' % data['average']['evaluation']" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

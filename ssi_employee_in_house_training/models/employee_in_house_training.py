@@ -211,6 +211,44 @@ class EmployeeInHouseTraining(models.Model):
         help="Checked while participants can take the post-test.",
     )
 
+    evaluation_open = fields.Boolean(
+        string="Evaluation Open",
+        readonly=True,
+        copy=False,
+        help="Checked while participants can fill the evaluation.",
+    )
+    average_attendance_rate = fields.Float(
+        string="Average Attendance Rate (%)",
+        compute="_compute_average",
+        compute_sudo=True,
+        digits=(16, 2),
+        help="Average attendance percentage of all participants.",
+    )
+    average_pre_test_score = fields.Float(
+        string="Average Pre-Test Score",
+        compute="_compute_average",
+        compute_sudo=True,
+        digits=(16, 2),
+        help="Average pre-test score of the participants that submitted "
+        "the pre-test.",
+    )
+    average_post_test_score = fields.Float(
+        string="Average Post-Test Score",
+        compute="_compute_average",
+        compute_sudo=True,
+        digits=(16, 2),
+        help="Average post-test score of the participants that submitted "
+        "the post-test.",
+    )
+    average_evaluation_score = fields.Float(
+        string="Average Evaluation Score",
+        compute="_compute_average",
+        compute_sudo=True,
+        digits=(16, 2),
+        help="Average evaluation score of the participants that "
+        "submitted the evaluation.",
+    )
+
     @api.depends("participant_ids")
     def _compute_participant_count(self):
         """Count the participants of the activity."""
@@ -231,6 +269,61 @@ class EmployeeInHouseTraining(models.Model):
         for record in self:
             result = len(record.question_ids)
             record.question_count = result
+
+    @api.depends(
+        "participant_ids.attendance_rate",
+        "participant_ids.pre_test_score",
+        "participant_ids.pre_test_submitted",
+        "participant_ids.post_test_score",
+        "participant_ids.post_test_submitted",
+        "participant_ids.evaluation_score",
+        "participant_ids.evaluation_submitted",
+    )
+    def _compute_average(self):
+        """Compute the averages of attendance, tests and evaluation.
+
+        The attendance average covers all participants. A score average
+        covers only the participants that submitted the matching test or
+        evaluation, and is zero when nobody did.
+        """
+        for record in self:
+            participants = record.participant_ids
+            record.average_attendance_rate = record._average(
+                participants.mapped("attendance_rate")
+            )
+            for kind in ("pre_test", "post_test", "evaluation"):
+                scores = [
+                    participant["%s_score" % kind]
+                    for participant in participants
+                    if participant["%s_submitted" % kind]
+                ]
+                record["average_%s_score" % kind] = record._average(scores)
+
+    @api.model
+    def _average(self, values):
+        """Return the average of a list of numbers.
+
+        :param values: list of numbers
+        :return: the average, or zero for an empty list
+        """
+        result = 0.0
+        if values:
+            result = sum(values) / len(values)
+        return result
+
+    @api.constrains("evaluation_open")
+    def _check_evaluation_open(self):
+        """Validate that the evaluation is only open on a running activity."""
+        for record in self:
+            if record.evaluation_open and record.state != "open":
+                error_message = _(
+                    "Context: Open evaluation\n"
+                    "Database ID: %s\n"
+                    "Problem: The activity is not on progress\n"
+                    "Solution: Open the evaluation while the activity is "
+                    "on progress"
+                ) % (record.id)
+                raise ValidationError(error_message)
 
     @api.constrains("pre_test_open", "post_test_open")
     def _check_test_open(self):
@@ -308,6 +401,45 @@ class EmployeeInHouseTraining(models.Model):
         outdated.unlink()
         self.participant_ids._sync_attendances()
 
+    def _get_attendance_report_data(self):
+        """Return the rows of the attendance report of the activity.
+
+        A score is ``None`` while the participant did not submit the
+        matching test or evaluation, so the report shows it empty.
+
+        :return: dict with ``days`` (training days in date order),
+            ``rows`` (one dict for each participant) and ``average``
+            (the activity averages)
+        """
+        self.ensure_one()
+        days = self.day_ids.sorted("date")
+        rows = []
+        for participant in self.participant_ids:
+            present = {
+                line.day_id.id: line.is_present for line in participant.attendance_ids
+            }
+            row = {
+                "employee": participant.employee_id.display_name,
+                "is_not_planned": participant.is_not_planned,
+                "marks": [bool(present.get(day.id)) for day in days],
+                "present_count": participant.present_count,
+                "attendance_rate": participant.attendance_rate,
+                "is_attendance_passed": participant.is_attendance_passed,
+            }
+            for kind in ("pre_test", "post_test", "evaluation"):
+                score = None
+                if participant["%s_submitted" % kind]:
+                    score = participant["%s_score" % kind]
+                row[kind] = score
+            rows.append(row)
+        average = {
+            "attendance_rate": self.average_attendance_rate,
+            "pre_test": self.average_pre_test_score,
+            "post_test": self.average_post_test_score,
+            "evaluation": self.average_evaluation_score,
+        }
+        return {"days": days, "rows": rows, "average": average}
+
     def _has_answer(self):
         """Check whether any participant answered a question.
 
@@ -347,10 +479,26 @@ class EmployeeInHouseTraining(models.Model):
         for record in self:
             record._set_test_open("post", False)
 
+    def action_open_evaluation(self):
+        """Open the evaluation so participants can fill it."""
+        for record in self:
+            record.write({"evaluation_open": True})
+
+    def action_close_evaluation(self):
+        """Close the evaluation."""
+        for record in self:
+            record.write({"evaluation_open": False})
+
     def _close_tests(self):
-        """Close both tests of the activity."""
+        """Close both tests and the evaluation of the activity."""
         self.ensure_one()
-        self.write({"pre_test_open": False, "post_test_open": False})
+        self.write(
+            {
+                "pre_test_open": False,
+                "post_test_open": False,
+                "evaluation_open": False,
+            }
+        )
 
     @ssi_decorator.post_done_action()
     def _01_close_tests_on_done(self):

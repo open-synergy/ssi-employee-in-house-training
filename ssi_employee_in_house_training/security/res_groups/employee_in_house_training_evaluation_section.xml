@@ -1,0 +1,19 @@
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <!-- D.1: configurator group for master data object -->
+    <record id="employee_in_house_training_evaluation_section_group" model="res.groups">
+      <field name="name">Employee In-House Training Evaluation Section</field>
+      <field
+                name="category_id"
+                ref="ssi_hr.human_resource_configurator_module_category"
+            />
+      <field
+                name="users"
+                eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+            />
+    </record>
+  </data>
+</odoo>

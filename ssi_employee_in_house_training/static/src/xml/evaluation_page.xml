@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+  <t t-name="ssi_employee_in_house_training.EvaluationPage">
+    <div class="o_eit_eval_page">
+      <div class="o_eit_eval_title">
+        <h2 t-esc="widget.data.title" />
+        <t t-if="widget.data.submitted">
+          <div class="o_eit_eval_score alert alert-success">
+            Your evaluation score: <b t-esc="widget.data.score.toFixed(2)" />
+          </div>
+        </t>
+      </div>
+      <t t-foreach="widget.data.sections" t-as="section">
+        <div class="o_eit_eval_section card" t-att-data-section="section.id">
+          <div class="card-header">
+            <b class="o_eit_eval_section_name" t-esc="section.name" />
+            <t t-if="section.trainers.length">
+              <span class="o_eit_eval_trainers">
+                - <t t-esc="section.trainers.join(', ')" />
+              </span>
+            </t>
+          </div>
+          <div class="card-body">
+            <t t-foreach="section.items" t-as="item">
+              <div class="o_eit_eval_item" t-att-data-item="item.id">
+                <p class="o_eit_eval_item_name" t-esc="item.name" />
+                <t t-if="item.item_type == 'rating'">
+                  <t t-foreach="[1, 2, 3, 4, 5]" t-as="value">
+                    <label class="o_eit_eval_rating_label">
+                      <input
+                                                type="radio"
+                                                class="o_eit_eval_rating"
+                                                t-att-name="'item_' + item.id"
+                                                t-att-value="value"
+                                                t-att-data-item="item.id"
+                                                t-att-checked="item.rating == value ? 'checked' : false"
+                                                t-att-disabled="widget.data.submitted ? 'disabled' : false"
+                                            />
+                      <t t-esc="value" />
+                    </label>
+                  </t>
+                </t>
+                <t t-else="">
+                  <textarea
+                                        class="o_eit_eval_text form-control"
+                                        t-att-data-item="item.id"
+                                        t-att-disabled="widget.data.submitted ? 'disabled' : false"
+                                        t-esc="item.text"
+                                    />
+                </t>
+              </div>
+            </t>
+          </div>
+        </div>
+      </t>
+      <t t-if="!widget.data.submitted">
+        <button type="button" class="btn btn-primary o_eit_eval_submit">Submit</button>
+      </t>
+    </div>
+  </t>
+</templates>
