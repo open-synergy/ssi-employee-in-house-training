@@ -1,0 +1,312 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "In-House Training OU - Operating unit stays through the workflow"
+    steps:
+      - step: "Create partner of the operating unit"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_partner"
+        values:
+          name: "EIT OU Flow Partner"
+      - step: "Create operating unit"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_flow"
+        values:
+          name: "EIT OU Flow"
+          code: "EITOUFLOW"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_partner.id"
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT OU Type FLOW"
+          code: "EIT-OU-FLOW"
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "EIT OU Flow Employee"
+      - step: "Create training in the operating unit"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-11-02"
+          date_end: "2026-11-03"
+          operating_unit_id: "REC: ou_flow.id"
+      - step: "Add participant"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp1.id"
+      - step: "Assert operating unit set on a draft training"
+        action: "assert"
+        target: "training"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_flow"
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Call action_confirm"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Call action_approve_approval"
+        action: "call"
+        target: "training"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Assert operating unit unchanged once open"
+        action: "assert"
+        target: "training"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_flow"
+
+  - name: "In-House Training OU - Visibility per operating unit"
+    steps:
+      - step: "Create partner of operating unit a"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_a_partner"
+        values:
+          name: "EIT OU Vis Partner A"
+      - step: "Create operating unit a"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_a"
+        values:
+          name: "EIT OU Vis A"
+          code: "EITOUVISA"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_a_partner.id"
+      - step: "Create partner of operating unit b"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_b_partner"
+        values:
+          name: "EIT OU Vis Partner B"
+      - step: "Create operating unit b"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_b"
+        values:
+          name: "EIT OU Vis B"
+          code: "EITOUVISB"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_b_partner.id"
+      - step: "Create user in the operating unit group and operating unit a"
+        action: "create"
+        model: "res.users"
+        save_as: "user_ou"
+        values:
+          name: "EIT OU Vis User OU"
+          login: "eit_ou_vis_user_ou"
+          company_id: "REF: base.main_company"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_employee_in_house_training.employee_in_house_training_user_group"
+                - "REF:
+                  ssi_employee_in_house_training_operating_unit.employee_in_house_training_ou_group"
+          assigned_operating_unit_ids:
+            - - 6
+              - 0
+              - - "EVAL: registry['ou_a'].id"
+          default_operating_unit_id: "EVAL: registry['ou_a'].id"
+      - step: "Create user without the operating unit group"
+        action: "create"
+        model: "res.users"
+        save_as: "user_plain"
+        values:
+          name: "EIT OU Vis User Plain"
+          login: "eit_ou_vis_user_plain"
+          company_id: "REF: base.main_company"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_employee_in_house_training.employee_in_house_training_user_group"
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT OU Type VIS"
+          code: "EIT-OU-VIS"
+      - step: "Create training of operating unit a"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training_a"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          location: "EIT OU Vis Location"
+          date_start: "2026-11-09"
+          date_end: "2026-11-10"
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create training of operating unit b"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training_b"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          location: "EIT OU Vis Location"
+          date_start: "2026-11-09"
+          date_end: "2026-11-10"
+          operating_unit_id: "REC: ou_b.id"
+      - step: "Operating unit user sees only the training of operating unit a"
+        action: "search"
+        model: "employee_in_house_training"
+        domain: [["location", "=", "EIT OU Vis Location"]]
+        as_user: "user_ou"
+        save_as: "seen_by_ou_user"
+        expect_count: 1
+      - step: "The training seen is the one of operating unit a"
+        action: "search"
+        model: "employee_in_house_training"
+        domain:
+          - ["location", "=", "EIT OU Vis Location"]
+          - ["operating_unit_id", "=", "EVAL: registry['ou_a'].id"]
+        as_user: "user_ou"
+        save_as: "seen_ou_a"
+        expect_count: 1
+      - step: "Operating unit user cannot change the training of operating unit b"
+        action: "write"
+        target: "training_b"
+        as_user: "user_ou"
+        values:
+          location: "EIT OU Vis Changed"
+        expect_error:
+          type: "AccessError"
+      - step: "User without the operating unit group sees no training"
+        action: "search"
+        model: "employee_in_house_training"
+        domain: [["location", "=", "EIT OU Vis Location"]]
+        as_user: "user_plain"
+        save_as: "seen_by_plain_user"
+        expect_count: 0
+      - step: "Admin sees both trainings"
+        action: "search"
+        model: "employee_in_house_training"
+        domain: [["location", "=", "EIT OU Vis Location"]]
+        as_user: "base.user_admin"
+        save_as: "seen_by_admin"
+        expect_count: 2
+
+  - name: "In-House Training OU - Participant of another operating unit"
+    steps:
+      - step: "Create partner of the operating unit"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_partner"
+        values:
+          name: "EIT OU Part Partner"
+      - step: "Create operating unit"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_part"
+        values:
+          name: "EIT OU Part"
+          code: "EITOUPART"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_partner.id"
+      - step: "Create participant user without any training group"
+        action: "create"
+        model: "res.users"
+        save_as: "user_part"
+        values:
+          name: "EIT OU Part User"
+          login: "eit_ou_part_user"
+          company_id: "REF: base.main_company"
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+      - step: "Create participant employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_part"
+        values:
+          name: "EIT OU Part Employee"
+          user_id: "REC: user_part.id"
+      - step: "Create other user without any training group"
+        action: "create"
+        model: "res.users"
+        save_as: "user_other"
+        values:
+          name: "EIT OU Part Other User"
+          login: "eit_ou_part_other"
+          company_id: "REF: base.main_company"
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT OU Type PART"
+          code: "EIT-OU-PART"
+      - step: "Create training of the operating unit"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          location: "EIT OU Part Location"
+          date_start: "2026-11-16"
+          date_end: "2026-11-17"
+          operating_unit_id: "REC: ou_part.id"
+      - step: "Add the participant"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "part1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: emp_part.id"
+      - step: "Participant sees the training of another operating unit"
+        action: "search"
+        model: "employee_in_house_training"
+        domain: [["location", "=", "EIT OU Part Location"]]
+        as_user: "user_part"
+        save_as: "seen_training"
+        expect_count: 1
+      - step: "Participant sees the own participant line"
+        action: "search"
+        model: "employee_in_house_training_participant"
+        domain: [["employee_id.name", "=", "EIT OU Part Employee"]]
+        as_user: "user_part"
+        save_as: "seen_participant"
+        expect_count: 1
+      - step: "A user who is not a participant sees no training"
+        action: "search"
+        model: "employee_in_house_training"
+        domain: [["location", "=", "EIT OU Part Location"]]
+        as_user: "user_other"
+        save_as: "seen_by_other"
+        expect_count: 0
