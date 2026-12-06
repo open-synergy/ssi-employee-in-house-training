@@ -1303,6 +1303,21 @@ scenarios:
           option_c: C
           option_d: D
           correct_answer: a
+      - step: Create question after an answer with default training from context
+        action: create
+        model: employee_in_house_training_question
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+        context:
+          default_training_id: "REC: training.id"
+        values:
+          question: Q?
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          correct_answer: a
       - step: Write question after an answer
         action: write
         target: q2

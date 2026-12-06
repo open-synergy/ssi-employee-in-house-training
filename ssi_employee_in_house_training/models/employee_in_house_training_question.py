@@ -112,13 +112,9 @@ class EmployeeInHouseTrainingQuestion(models.Model):
         :param vals_list: list of values of the new questions
         :return: the created questions
         """
-        obj_training = self.env["employee_in_house_training"]
-        trainings = obj_training
-        for vals in vals_list:
-            if vals.get("training_id"):
-                trainings |= obj_training.browse(vals["training_id"])
-        self._raise_locked(trainings)
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        self._raise_locked(records.mapped("training_id"))
+        return records
 
     def write(self, vals):
         """Change questions unless the training already has answers.
