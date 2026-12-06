@@ -1,0 +1,2655 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_employee_in_house_training
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid "%s participant(s) added, %s already registered and skipped."
+msgstr "%s peserta ditambahkan, %s sudah terdaftar dan dilewati."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "%s question(s) added."
+msgstr "%s soal ditambahkan."
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "(not invited)"
+msgstr "(tidak diundang)"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "<b>Attendance Threshold (%)</b>"
+msgstr "<b>Ambang Kehadiran (%)</b>"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "<b>Average</b>"
+msgstr "<b>Rata-rata</b>"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "<b>Location</b>"
+msgstr "<b>Lokasi</b>"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "<b>Number</b>"
+msgstr "<b>Nomor</b>"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "<b>Period</b>"
+msgstr "<b>Periode</b>"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "<b>Trainers</b>"
+msgstr "<b>Pemateri</b>"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "<b>Type</b>"
+msgstr "<b>Tipe</b>"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__item_type
+msgid "A rating item is answered with 1 to 5, a text item with free text."
+msgstr "Item penilaian dijawab dengan 1 sampai 5, item teks dengan teks bebas."
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_07
+msgid "Ability to Answer Participants' Questions"
+msgstr "Kemampuan Menjawab Pertanyaan Peserta"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_needaction
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_needaction
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__active
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__active
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_facility_01
+msgid "Activity Area/Location"
+msgstr "Area/Lokasi Kegiatan"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_facility_05
+msgid "Activity Committee"
+msgstr "Panitia Kegiatan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_facility_03
+msgid "Activity Schedule and Rundown"
+msgstr "Jadwal dan Rangkaian Acara Kegiatan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_state
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_state
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_state
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_material_04
+msgid "Adds Knowledge or Skills"
+msgstr "Menambah Pengetahuan atau Keterampilan"
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_all
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__answer
+msgid "Answer"
+msgstr "Jawaban"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__correct_answer
+msgid "Answer key of the question. Participants cannot read it."
+msgstr "Kunci jawaban soal. Tidak dapat dibaca oleh peserta."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__answer_ids
+msgid "Answers"
+msgstr "Jawaban"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_answer_ids
+msgid "Answers of the participant to the evaluation."
+msgstr "Jawaban peserta terhadap evaluasi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__answer_ids
+msgid "Answers of the participant to the pre-test and post-test."
+msgstr "Jawaban peserta pada pre-test dan post-test."
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_02
+msgid "Appearance"
+msgstr "Tampilan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__attend_time
+msgid "Attend Time"
+msgstr "Waktu Hadir"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "Attendance (%)"
+msgstr "Kehadiran (%)"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_attendance_passed
+msgid "Attendance Passed"
+msgstr "Kehadiran Terpenuhi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_rate
+msgid "Attendance Rate (%)"
+msgstr "Tingkat Kehadiran (%)"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "Attendance Report"
+msgstr "Laporan Kehadiran"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__attendance_threshold
+msgid "Attendance Threshold (%)"
+msgstr "Ambang Kehadiran (%)"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_ids
+msgid "Attendance lines of the participant, one for each day."
+msgstr "Baris kehadiran peserta, satu untuk setiap hari."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__attendance_ids
+msgid "Attendance lines of this day."
+msgstr "Baris kehadiran pada hari ini."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__attendance_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_ids
+msgid "Attendances"
+msgstr "Kehadiran"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__average_attendance_rate
+msgid "Average Attendance Rate (%)"
+msgstr "Rata-rata Tingkat Kehadiran (%)"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__average_evaluation_score
+msgid "Average Evaluation Score"
+msgstr "Rata-rata Nilai Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__average_post_test_score
+msgid "Average Post-Test Score"
+msgstr "Rata-rata Nilai Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__average_pre_test_score
+msgid "Average Pre-Test Score"
+msgstr "Rata-rata Nilai Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__average_attendance_rate
+msgid "Average attendance percentage of all participants."
+msgstr "Persentase kehadiran rata-rata seluruh peserta."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__average_evaluation_score
+msgid ""
+"Average evaluation score of the participants that submitted the evaluation."
+msgstr "Nilai evaluasi rata-rata peserta yang telah mengirim evaluasi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__average_post_test_score
+msgid ""
+"Average post-test score of the participants that submitted the post-test."
+msgstr "Nilai post-test rata-rata peserta yang telah mengirim post-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__average_pre_test_score
+msgid "Average pre-test score of the participants that submitted the pre-test."
+msgstr "Nilai pre-test rata-rata peserta yang telah mengirim pre-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Memasukkan Nomor Dokumen Manual"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__open_ok
+msgid "Can Start"
+msgstr "Dapat Memulai"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__terminate_ok
+msgid "Can Terminate"
+msgstr "Dapat Menghentikan"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_question_view_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan batal\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_facility_04
+msgid "Catering"
+msgstr "Konsumsi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__is_correct
+msgid ""
+"Checked when the answer equals the correct answer of the question. "
+"Participants cannot read it."
+msgstr "Dicentang bila jawaban sama dengan jawaban benar soal. Tidak dapat dibaca oleh peserta."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_attendance_passed
+msgid "Checked when the attendance rate reaches the threshold of the activity."
+msgstr "Dicentang bila tingkat kehadiran mencapai ambang kegiatan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_not_planned
+msgid ""
+"Checked when the employee joined by scanning the QR code without being "
+"invited."
+msgstr "Dicentang bila karyawan bergabung dengan memindai QR code tanpa diundang."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__is_present
+msgid ""
+"Checked when the participant is present on the day. It can be corrected by "
+"the user while the activity is open."
+msgstr "Dicentang bila peserta hadir pada hari tersebut. Dapat dikoreksi oleh pengguna selama kegiatan masih dibuka."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_submitted
+msgid "Checked when the participant submitted the evaluation."
+msgstr "Dicentang bila peserta telah mengirim evaluasi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_submitted
+msgid "Checked when the participant submitted the post-test."
+msgstr "Dicentang bila peserta telah mengirim post-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_submitted
+msgid "Checked when the participant submitted the pre-test."
+msgstr "Dicentang bila peserta telah mengirim pre-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__evaluation_open
+msgid "Checked while participants can fill the evaluation."
+msgstr "Dicentang selama peserta dapat mengisi evaluasi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__post_test_open
+msgid "Checked while participants can take the post-test."
+msgstr "Dicentang selama peserta dapat mengerjakan post-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__pre_test_open
+msgid "Checked while participants can take the pre-test."
+msgstr "Dicentang selama peserta dapat mengerjakan pre-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_open
+msgid "Checked while the evaluation of the activity is open."
+msgstr "Dicentang selama evaluasi kegiatan dibuka."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_open
+msgid "Checked while the post-test of the activity is open."
+msgstr "Dicentang selama post-test kegiatan dibuka."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_open
+msgid "Checked while the pre-test of the activity is open."
+msgstr "Dicentang selama pre-test kegiatan dibuka."
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_06
+msgid "Clarity of Material Delivery"
+msgstr "Kejelasan Penyampaian Materi"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Close Evaluation"
+msgstr "Tutup Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Close Post-Test"
+msgstr "Tutup Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Close Pre-Test"
+msgstr "Tutup Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_type,name:ssi_employee_in_house_training.employee_in_house_training_type_coaching
+msgid "Coaching"
+msgstr "Pembinaan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__code
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__code
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__company_id
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_child_company_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_facility_02
+msgid "Completeness of Supporting Facilities"
+msgstr "Kelengkapan Fasilitas Pendukung"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Konfirmasi'"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Change answer\n"
+"Database ID: %s\n"
+"Problem: The test is closed or already submitted\n"
+"Solution: Answers can only be changed while the test is open and not "
+"submitted"
+msgstr ""
+"Konteks: Ubah jawaban\n"
+"ID Basis Data: %s\n"
+"Masalah: Tes sudah ditutup atau sudah dikirim\n"
+"Solusi: Jawaban hanya dapat diubah selama tes dibuka dan belum dikirim"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Change answer\n"
+"Database ID: %s\n"
+"Problem: The test type is not valid\n"
+"Solution: Use the pre-test or the post-test"
+msgstr ""
+"Konteks: Ubah jawaban\n"
+"ID Basis Data: %s\n"
+"Masalah: Jenis tes tidak valid\n"
+"Solusi: Gunakan pre-test atau post-test"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_evaluation_answer.py:0
+#, python-format
+msgid ""
+"Context: Change evaluation answer\n"
+"Database ID: %s\n"
+"Problem: The evaluation is closed or already submitted\n"
+"Solution: Answers can only be changed while the evaluation is open and not "
+"submitted"
+msgstr ""
+"Konteks: Ubah jawaban evaluasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Evaluasi sudah ditutup atau sudah dikirim\n"
+"Solusi: Jawaban hanya dapat diubah selama evaluasi dibuka dan belum dikirim"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_question.py:0
+#, python-format
+msgid ""
+"Context: Change question\n"
+"Database ID: %s\n"
+"Problem: The training already has answers\n"
+"Solution: The question bank is locked, it cannot be changed anymore"
+msgstr ""
+"Konteks: Ubah soal\n"
+"ID Basis Data: %s\n"
+"Masalah: Pelatihan sudah memiliki jawaban\n"
+"Solusi: Bank soal terkunci, tidak dapat diubah lagi"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Fill evaluation\n"
+"Database ID: %s\n"
+"Problem: The evaluation is closed or already submitted\n"
+"Solution: Fill the evaluation only while it is open, once"
+msgstr ""
+"Konteks: Isi evaluasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Evaluasi sudah ditutup atau sudah dikirim\n"
+"Solusi: Isi evaluasi hanya selama dibuka, satu kali"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid ""
+"Context: Import participants\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Fix the rows and import again"
+msgstr ""
+"Konteks: Impor peserta\n"
+"ID Basis Data: %s\n"
+"Masalah: %s\n"
+"Solusi: Perbaiki baris yang bermasalah lalu impor kembali"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid ""
+"Context: Import participants\n"
+"Database ID: %s\n"
+"Problem: No file is uploaded\n"
+"Solution: Upload an Excel file"
+msgstr ""
+"Konteks: Impor peserta\n"
+"ID Basis Data: %s\n"
+"Masalah: Berkas belum diunggah\n"
+"Solusi: Unggah berkas Excel"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid ""
+"Context: Import participants\n"
+"Database ID: %s\n"
+"Problem: The file cannot be read: %s\n"
+"Solution: Upload a valid .xlsx file"
+msgstr ""
+"Konteks: Impor peserta\n"
+"ID Basis Data: %s\n"
+"Masalah: Berkas tidak dapat dibaca: %s\n"
+"Solusi: Unggah berkas .xlsx yang valid"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Fix the rows and import again"
+msgstr ""
+"Konteks: Impor soal\n"
+"ID Basis Data: %s\n"
+"Masalah: %s\n"
+"Solusi: Perbaiki baris yang bermasalah lalu impor kembali"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: No file is uploaded\n"
+"Solution: Upload an Excel file"
+msgstr ""
+"Konteks: Impor soal\n"
+"ID Basis Data: %s\n"
+"Masalah: Berkas belum diunggah\n"
+"Solusi: Unggah berkas Excel"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: The file cannot be read: %s\n"
+"Solution: Upload a valid .xlsx file"
+msgstr ""
+"Konteks: Impor soal\n"
+"ID Basis Data: %s\n"
+"Masalah: Berkas tidak dapat dibaca: %s\n"
+"Solusi: Unggah berkas .xlsx yang valid"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: The training already has answers\n"
+"Solution: The question bank is locked, it cannot be changed anymore"
+msgstr ""
+"Konteks: Impor soal\n"
+"ID Basis Data: %s\n"
+"Masalah: Pelatihan sudah memiliki jawaban\n"
+"Solusi: Bank soal terkunci, tidak dapat diubah lagi"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training.py:0
+#, python-format
+msgid ""
+"Context: Open evaluation\n"
+"Database ID: %s\n"
+"Problem: The activity is not on progress\n"
+"Solution: Open the evaluation while the activity is on progress"
+msgstr ""
+"Konteks: Buka evaluasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Kegiatan tidak dalam proses\n"
+"Solusi: Buka evaluasi saat kegiatan dalam proses"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training.py:0
+#, python-format
+msgid ""
+"Context: Open test\n"
+"Database ID: %s\n"
+"Problem: The activity is not on progress or has no question\n"
+"Solution: Add questions and open the test while the activity is on progress"
+msgstr ""
+"Konteks: Buka tes\n"
+"ID Basis Data: %s\n"
+"Masalah: Kegiatan tidak dalam proses atau belum memiliki soal\n"
+"Solusi: Tambahkan soal dan buka tes saat kegiatan dalam proses"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Save answer\n"
+"Database ID: %s\n"
+"Problem: The question or the option is not valid\n"
+"Solution: Choose an option of a question of this test"
+msgstr ""
+"Konteks: Simpan jawaban\n"
+"ID Basis Data: %s\n"
+"Masalah: Soal atau pilihan tidak valid\n"
+"Solusi: Pilih satu pilihan dari soal pada tes ini"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Save evaluation answer\n"
+"Database ID: %s\n"
+"Problem: The item is not part of the evaluation\n"
+"Solution: Answer an item that is shown on the page"
+msgstr ""
+"Konteks: Simpan jawaban evaluasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Item bukan bagian dari evaluasi\n"
+"Solusi: Jawab item yang ditampilkan pada halaman"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Submit evaluation\n"
+"Database ID: %s\n"
+"Problem: The evaluation has an unanswered item\n"
+"Solution: Answer every item before submitting"
+msgstr ""
+"Konteks: Kirim evaluasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Evaluasi memiliki item yang belum dijawab\n"
+"Solusi: Jawab semua item sebelum mengirim"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Take test\n"
+"Database ID: %s\n"
+"Problem: The test belongs to another participant\n"
+"Solution: Take only your own test"
+msgstr ""
+"Konteks: Kerjakan tes\n"
+"ID Basis Data: %s\n"
+"Masalah: Tes milik peserta lain\n"
+"Solusi: Kerjakan hanya tes Anda sendiri"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Take test\n"
+"Database ID: %s\n"
+"Problem: The test is closed or already submitted\n"
+"Solution: Take the test only while it is open, once"
+msgstr ""
+"Konteks: Kerjakan tes\n"
+"ID Basis Data: %s\n"
+"Masalah: Tes sudah ditutup atau sudah dikirim\n"
+"Solusi: Kerjakan tes hanya selama dibuka, satu kali"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Take test\n"
+"Database ID: %s\n"
+"Problem: The test type is not valid\n"
+"Solution: Use the pre-test or the post-test"
+msgstr ""
+"Konteks: Kerjakan tes\n"
+"ID Basis Data: %s\n"
+"Masalah: Jenis tes tidak valid\n"
+"Solusi: Gunakan pre-test atau post-test"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid ""
+"Context: Validate QR token\n"
+"Database ID: %s\n"
+"Problem: QR token is not unique\n"
+"Solution: Use another token"
+msgstr ""
+"Konteks: Validasi token QR\n"
+"ID Basis Data: %s\n"
+"Masalah: Token QR tidak unik\n"
+"Solusi: Gunakan token lain"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Validate answer\n"
+"Database ID: %s\n"
+"Problem: The question belongs to another training\n"
+"Solution: Answer a question of the training of the participant"
+msgstr ""
+"Konteks: Validasi jawaban\n"
+"ID Basis Data: %s\n"
+"Masalah: Soal milik pelatihan lain\n"
+"Solusi: Jawab soal dari pelatihan milik peserta"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Validate answer\n"
+"Database ID: %s\n"
+"Problem: The question is already answered\n"
+"Solution: Change the existing answer instead"
+msgstr ""
+"Konteks: Validasi jawaban\n"
+"ID Basis Data: %s\n"
+"Masalah: Soal sudah dijawab\n"
+"Solusi: Ubah jawaban yang sudah ada"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_attendance.py:0
+#, python-format
+msgid ""
+"Context: Validate attendance\n"
+"Database ID: %s\n"
+"Problem: Attendance of the day already exists\n"
+"Solution: Remove the duplicated attendance"
+msgstr ""
+"Konteks: Validasi kehadiran\n"
+"ID Basis Data: %s\n"
+"Masalah: Kehadiran pada hari tersebut sudah ada\n"
+"Solusi: Hapus kehadiran yang duplikat"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training.py:0
+#, python-format
+msgid ""
+"Context: Validate attendance threshold\n"
+"Database ID: %s\n"
+"Problem: Attendance threshold out of range\n"
+"Solution: Set a value between 0 and 100"
+msgstr ""
+"Konteks: Validasi ambang kehadiran\n"
+"ID Basis Data: %s\n"
+"Masalah: Ambang kehadiran di luar rentang\n"
+"Solusi: Atur nilai antara 0 dan 100"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_evaluation_answer.py:0
+#, python-format
+msgid ""
+"Context: Validate evaluation answer\n"
+"Database ID: %s\n"
+"Problem: The item is already answered\n"
+"Solution: Change the existing answer instead"
+msgstr ""
+"Konteks: Validasi jawaban evaluasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Item sudah dijawab\n"
+"Solusi: Ubah jawaban yang sudah ada"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_evaluation_answer.py:0
+#, python-format
+msgid ""
+"Context: Validate evaluation answer\n"
+"Database ID: %s\n"
+"Problem: The rating is not valid for the item\n"
+"Solution: Use a rating from 1 to 5 for a rating item and no rating for a "
+"text item"
+msgstr ""
+"Konteks: Validasi jawaban evaluasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Penilaian tidak valid untuk item\n"
+"Solusi: Gunakan penilaian 1 sampai 5 untuk item penilaian dan tanpa penilaian untuk item teks"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Validate participant\n"
+"Database ID: %s\n"
+"Problem: Employee is already a participant\n"
+"Solution: Remove the duplicated participant"
+msgstr ""
+"Konteks: Validasi peserta\n"
+"ID Basis Data: %s\n"
+"Masalah: Karyawan sudah menjadi peserta\n"
+"Solusi: Hapus peserta yang duplikat"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_question.py:0
+#, python-format
+msgid ""
+"Context: Validate question\n"
+"Database ID: %s\n"
+"Problem: The correct answer is E but option E is empty\n"
+"Solution: Fill option E or choose another correct answer"
+msgstr ""
+"Konteks: Validasi soal\n"
+"ID Basis Data: %s\n"
+"Masalah: Jawaban benar adalah E tetapi pilihan E kosong\n"
+"Solusi: Isi pilihan E atau pilih jawaban benar lain"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__is_correct
+msgid "Correct"
+msgstr "Benar"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__correct_answer
+msgid "Correct Answer"
+msgstr "Jawaban Benar"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__date_end
+msgid "Date End"
+msgstr "Tanggal Selesai"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__date_start
+msgid "Date Start"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__date
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__date
+msgid "Date of the training day."
+msgstr "Tanggal hari pelatihan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__day_id
+msgid "Day"
+msgstr "Hari"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__day_count
+msgid "Day Count"
+msgstr "Jumlah Hari"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__day_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Days"
+msgstr "Hari"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_type,name:ssi_employee_in_house_training.employee_in_house_training_type_development
+msgid "Development"
+msgstr "Pengembangan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_question_view_form
+msgid "Download Template"
+msgstr "Unduh Templat"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training
+#: model:ir.module.category,name:ssi_employee_in_house_training.employee_in_house_training_data_ownership
+#: model:ir.module.category,name:ssi_employee_in_house_training.employee_in_house_training_workflow
+msgid "Employee In-House Training"
+msgstr "Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_answer
+msgid "Employee In-House Training Answer"
+msgstr "Jawaban Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_attendance
+msgid "Employee In-House Training Attendance"
+msgstr "Kehadiran Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_day
+msgid "Employee In-House Training Day"
+msgstr "Hari Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_evaluation_answer
+msgid "Employee In-House Training Evaluation Answer"
+msgstr "Jawaban Evaluasi Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_evaluation_item
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_group
+msgid "Employee In-House Training Evaluation Item"
+msgstr "Item Evaluasi Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_action
+msgid "Employee In-House Training Evaluation Items"
+msgstr "Item Evaluasi Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_evaluation_section
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_section_group
+msgid "Employee In-House Training Evaluation Section"
+msgstr "Bagian Evaluasi Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_section_action
+msgid "Employee In-House Training Evaluation Sections"
+msgstr "Bagian Evaluasi Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_participant
+msgid "Employee In-House Training Participant"
+msgstr "Peserta Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_question
+msgid "Employee In-House Training Question"
+msgstr "Soal Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_type
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_type_group
+msgid "Employee In-House Training Type"
+msgstr "Tipe Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_type_action
+msgid "Employee In-House Training Types"
+msgstr "Tipe Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_action
+msgid "Employee In-House Trainings"
+msgstr "Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__employee_id
+msgid "Employee that takes part in the training activity."
+msgstr "Karyawan yang mengikuti kegiatan pelatihan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__participant_ids
+msgid "Employees that take part in the training activity."
+msgstr "Karyawan yang mengikuti kegiatan pelatihan."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+#, python-format
+msgid "Evaluation"
+msgstr "Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_answer_ids
+msgid "Evaluation Answers"
+msgstr "Jawaban Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_end_time
+msgid "Evaluation End Time"
+msgstr "Waktu Selesai Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__evaluation_open
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_open
+msgid "Evaluation Open"
+msgstr "Evaluasi Dibuka"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_score
+msgid "Evaluation Score"
+msgstr "Nilai Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_start_time
+msgid "Evaluation Start Time"
+msgstr "Waktu Mulai Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_submitted
+msgid "Evaluation Submitted"
+msgstr "Evaluasi Terkirim"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__item_id
+msgid "Evaluation item that is answered."
+msgstr "Item evaluasi yang dijawab."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__file
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__file
+msgid "Excel File"
+msgstr "Berkas Excel"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__file
+msgid ""
+"Excel file (.xlsx) with the employee code in column A and the employee name "
+"in column B. The first row is the title."
+msgstr "Berkas Excel (.xlsx) dengan kode karyawan di kolom A dan nama karyawan di kolom B. Baris pertama adalah judul."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_question__file
+msgid ""
+"Excel file (.xlsx). The first row is the title. Columns: question, options A "
+"to D, optional option E, correct answer."
+msgstr "Berkas Excel (.xlsx). Baris pertama adalah judul. Kolom: soal, pilihan A sampai D, pilihan E (opsional), jawaban benar."
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_section,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_section_facility
+msgid "Facilities and Infrastructure"
+msgstr "Sarana dan Prasarana"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__filename
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__filename
+msgid "File Name"
+msgstr "Nama Berkas"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__material_name
+msgid "File name of the training material."
+msgstr "Nama berkas materi pelatihan."
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_participant_view_form
+msgid "Fill Evaluation"
+msgstr "Isi Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_type_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_type_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_type_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__text
+msgid "Free text. Only used by text items."
+msgstr "Teks bebas. Hanya dipakai oleh item teks."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr "Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau informasi tambahan terkait transaksi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_exception_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_exception_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menandai aktivitas pengecualian."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_unread
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_needaction
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_unread
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_needaction
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_unread
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_has_error
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_has_error
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_question_view_form
+msgid "Import"
+msgstr "Impor"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_import_participant_action
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+#, python-format
+msgid "Import Participants"
+msgstr "Impor Peserta"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_import_participant
+msgid "Import Participants of Employee In-House Training"
+msgstr "Impor Peserta Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_import_question_action
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+#, python-format
+msgid "Import Questions"
+msgstr "Impor Soal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_import_question
+msgid "Import Questions of Employee In-House Training"
+msgstr "Impor Soal Pelatihan Internal Karyawan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.menu_in_house_training_root
+msgid "In-House Training"
+msgstr "Pelatihan Internal"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.attendance_result
+msgid "In-House Training Attendance"
+msgstr "Kehadiran Pelatihan Internal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_menu
+msgid "In-House Training Evaluation Items"
+msgstr "Item Evaluasi Pelatihan Internal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_section_menu
+msgid "In-House Training Evaluation Sections"
+msgstr "Bagian Evaluasi Pelatihan Internal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_type_menu
+msgid "In-House Training Types"
+msgstr "Tipe Pelatihan Internal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_menu
+msgid "In-House Trainings"
+msgstr "Pelatihan Internal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_is_follower
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_is_follower
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_is_follower
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__item_id
+msgid "Item"
+msgstr "Item"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__item_type
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__item_type
+msgid "Item Type"
+msgstr "Tipe Item"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__item_ids
+msgid "Items"
+msgstr "Item"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__item_ids
+msgid "Items of the section."
+msgstr "Item bagian ini."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__material_url
+msgid "Link to the training material hosted elsewhere."
+msgstr "Tautan ke materi pelatihan yang disimpan di tempat lain."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__location
+msgid "Location"
+msgstr "Lokasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika pengguna aktif dapat mengubah nomor dokumen"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__active
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__active
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data nonaktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master nonaktif tetap dapat dilihat\n"
+"* Atur data master sebagai nonaktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__code
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__code
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+"Pengenal unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Templat urutan harus diatur untuk menjalankan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_05
+msgid "Mastery of the Material"
+msgstr "Penguasaan Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_section,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_section_material
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__material
+msgid "Material"
+msgstr "Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_material_02
+msgid "Material Completeness"
+msgstr "Kelengkapan Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__material_name
+msgid "Material File Name"
+msgstr "Nama Berkas Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_material_01
+msgid "Material Presentation"
+msgstr "Penyajian Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__material_url
+msgid "Material URL"
+msgstr "URL Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_has_error
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_has_error
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__attendance_threshold
+msgid ""
+"Minimum attendance percentage that a participant must reach to pass the "
+"attendance requirement. Between 0 and 100."
+msgstr "Persentase kehadiran minimum yang harus dicapai peserta untuk memenuhi syarat kehadiran. Antara 0 dan 100."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_my_action
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_my_menu
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.attendance_result
+msgid "My In-House Trainings"
+msgstr "Pelatihan Internal Saya"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__filename
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_question__filename
+msgid "Name of the uploaded file."
+msgstr "Nama berkas yang diunggah."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_summary
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_summary
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_summary
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_type_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_type_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_type_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "No"
+msgstr "Tidak"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "No employee is linked to your user."
+msgstr "Tidak ada karyawan yang terhubung dengan pengguna Anda."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_not_planned
+msgid "Not Invited"
+msgstr "Tidak Diundang"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__note
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__note
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__note
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__present_count
+msgid "Number of days the participant is present."
+msgstr "Jumlah hari peserta hadir."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_needaction_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_needaction_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_has_error_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_has_error_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__participant_count
+msgid "Number of participants of the activity."
+msgstr "Jumlah peserta kegiatan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__present_count
+msgid "Number of participants that are present on this day."
+msgstr "Jumlah peserta yang hadir pada hari ini."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__question_count
+msgid "Number of questions in the question bank."
+msgstr "Jumlah soal dalam bank soal."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__day_count
+msgid "Number of training days of the activity."
+msgstr "Jumlah hari pelatihan kegiatan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_unread_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_unread_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_unread_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Open Evaluation"
+msgstr "Buka Evaluasi"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Open Post-Test"
+msgstr "Buka Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Open Pre-Test"
+msgstr "Buka Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_a
+msgid "Option A"
+msgstr "Pilihan A"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_b
+msgid "Option B"
+msgstr "Pilihan B"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_c
+msgid "Option C"
+msgstr "Pilihan C"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_d
+msgid "Option D"
+msgstr "Pilihan D"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_e
+msgid "Option E"
+msgstr "Pilihan E"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__answer
+msgid "Option that the participant chose."
+msgstr "Pilihan yang dipilih peserta."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__sequence
+msgid "Order of the item inside its section."
+msgstr "Urutan item di dalam bagiannya."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__sequence
+msgid "Order of the question in the test."
+msgstr "Urutan soal dalam tes."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__sequence
+msgid "Order of the section in the evaluation."
+msgstr "Urutan bagian dalam evaluasi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__participant_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__participant_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__participant_id
+msgid "Participant"
+msgstr "Peserta"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__participant_count
+msgid "Participant Count"
+msgstr "Jumlah Peserta"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__participant_id
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__participant_id
+msgid "Participant that gave the answer."
+msgstr "Peserta yang memberikan jawaban."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__participant_id
+msgid "Participant that owns this attendance line."
+msgstr "Peserta pemilik baris kehadiran ini."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__participant_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Participants"
+msgstr "Peserta"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat perusahaan\n"
+"  alih-alih mitra milik pengguna penanggung jawab."
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "Passed"
+msgstr "Lulus"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_rate
+msgid ""
+"Percentage of days the participant is present. Zero when the activity has no "
+"day yet."
+msgstr "Persentase hari peserta hadir. Nol bila kegiatan belum memiliki hari."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__location
+msgid "Place where the training activity takes place."
+msgstr "Tempat kegiatan pelatihan berlangsung."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#: model:ir.model.fields.selection,name:ssi_employee_in_house_training.selection__employee_in_house_training_answer__test_type__post
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+#, python-format
+msgid "Post-Test"
+msgstr "Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_end_time
+msgid "Post-Test End Time"
+msgstr "Waktu Selesai Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__post_test_open
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_open
+msgid "Post-Test Open"
+msgstr "Post-Test Dibuka"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_score
+msgid "Post-Test Score"
+msgstr "Nilai Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_start_time
+msgid "Post-Test Start Time"
+msgstr "Waktu Mulai Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_submitted
+msgid "Post-Test Submitted"
+msgstr "Post-Test Terkirim"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#: model:ir.model.fields.selection,name:ssi_employee_in_house_training.selection__employee_in_house_training_answer__test_type__pre
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+#, python-format
+msgid "Pre-Test"
+msgstr "Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_end_time
+msgid "Pre-Test End Time"
+msgstr "Waktu Selesai Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__pre_test_open
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_open
+msgid "Pre-Test Open"
+msgstr "Pre-Test Dibuka"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_score
+msgid "Pre-Test Score"
+msgstr "Nilai Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_start_time
+msgid "Pre-Test Start Time"
+msgstr "Waktu Mulai Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_submitted
+msgid "Pre-Test Submitted"
+msgstr "Pre-Test Terkirim"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__is_present
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "Present"
+msgstr "Hadir"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__present_count
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__present_count
+msgid "Present Count"
+msgstr "Jumlah Hadir"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.report,name:ssi_employee_in_house_training.action_report_employee_in_house_training_qr
+msgid "Print Attendance QR"
+msgstr "Cetak QR Kehadiran"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.report,name:ssi_employee_in_house_training.action_report_employee_in_house_training_attendance
+msgid "Print Attendance Report"
+msgstr "Cetak Laporan Kehadiran"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__qr_image
+msgid "QR Code"
+msgstr "QR Code"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__qr_token
+msgid "QR Token"
+msgstr "Token QR"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__question_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__question
+msgid "Question"
+msgstr "Soal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__question_count
+msgid "Question Count"
+msgstr "Jumlah Soal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__question_ids
+msgid "Question bank used by the pre-test and the post-test."
+msgstr "Bank soal yang dipakai oleh pre-test dan post-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__question_id
+msgid "Question that is answered."
+msgstr "Soal yang dijawab."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__question_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Questions"
+msgstr "Soal"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__qr_token
+msgid "Random token that is encoded in the attendance QR code."
+msgstr "Token acak yang dikodekan dalam QR code kehadiran."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__rating
+#: model:ir.model.fields.selection,name:ssi_employee_in_house_training.selection__employee_in_house_training_evaluation_item__item_type__rating
+msgid "Rating"
+msgstr "Penilaian"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__rating
+msgid "Rating from 1 to 5. Only used by rating items."
+msgstr "Penilaian 1 sampai 5. Hanya dipakai oleh item penilaian."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_material_03
+msgid "Relevance of the Material to the Objectives"
+msgstr "Relevansi Materi dengan Tujuan"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_material_05
+msgid "Relevance of the Questions/Tests to the Material"
+msgstr "Relevansi Soal/Tes dengan Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_user_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_user_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_user_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "Row %s: %s."
+msgstr "Baris %s: %s."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid "Row %s: employee code '%s' is unknown."
+msgstr "Baris %s: kode karyawan '%s' tidak dikenal."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid "Row %s: name '%s' does not match employee code '%s'."
+msgstr "Baris %s: nama '%s' tidak sesuai dengan kode karyawan '%s'."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_score
+msgid "Score of the evaluation. Only meaningful once it is submitted."
+msgstr "Nilai evaluasi. Hanya bermakna setelah dikirim."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_score
+msgid "Score of the post-test. Only meaningful once it is submitted."
+msgstr "Nilai post-test. Hanya bermakna setelah dikirim."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_score
+msgid "Score of the pre-test. Only meaningful once it is submitted."
+msgstr "Nilai pre-test. Hanya bermakna setelah dikirim."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__section_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_view_search
+msgid "Section"
+msgstr "Bagian"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__section_id
+msgid "Section of the evaluation that the item belongs to."
+msgstr "Bagian evaluasi tempat item ini berada."
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_08
+msgid "Self-Control and Emotional Stability"
+msgstr "Pengendalian Diri dan Stabilitas Emosi"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__sequence
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__sequence
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_03
+msgid "Skill in Attracting Participants' Attention"
+msgstr "Keterampilan Menarik Perhatian Peserta"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_04
+msgid "Skill in Creating a Conducive Atmosphere"
+msgstr "Keterampilan Menciptakan Suasana yang Kondusif"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_section,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_section_special
+msgid "Special Notes"
+msgstr "Catatan Khusus"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_search
+msgid "Start Date"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_state
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_state
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_state
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
+
+#. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/xml/evaluation_page.xml:0
+#: code:addons/ssi_employee_in_house_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Submit"
+msgstr "Kirim"
+
+#. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/js/evaluation_page.js:0
+#, python-format
+msgid "Submit the evaluation? You cannot change your answers afterwards."
+msgstr "Kirim evaluasi? Anda tidak dapat mengubah jawaban setelahnya."
+
+#. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/js/test_page.js:0
+#, python-format
+msgid "Submit the test? You cannot change your answers afterwards."
+msgstr "Kirim tes? Anda tidak dapat mengubah jawaban setelahnya."
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_participant_view_form
+msgid "Take Post-Test"
+msgstr "Kerjakan Post-Test"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_participant_view_form
+msgid "Take Pre-Test"
+msgstr "Kerjakan Pre-Test"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__terminate_reason_id
+msgid "Terminate Reason"
+msgstr "Alasan Penghentian"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__terminate_ok
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+"Kebijakan hentikan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Hentikan'"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__test_type
+msgid "Test Type"
+msgstr "Jenis Tes"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__test_type
+msgid "Test that the answer belongs to."
+msgstr "Tes tempat jawaban ini berada."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__text
+#: model:ir.model.fields.selection,name:ssi_employee_in_house_training.selection__employee_in_house_training_evaluation_item__item_type__text
+msgid "Text"
+msgstr "Teks"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_a
+msgid "Text of the answer option A."
+msgstr "Teks pilihan jawaban A."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_b
+msgid "Text of the answer option B."
+msgstr "Teks pilihan jawaban B."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_c
+msgid "Text of the answer option C."
+msgstr "Teks pilihan jawaban C."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_d
+msgid "Text of the answer option D."
+msgstr "Teks pilihan jawaban D."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_e
+msgid "Text of the optional answer option E."
+msgstr "Teks pilihan jawaban E (opsional)."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__question
+msgid "Text of the question."
+msgstr "Teks soal."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "The training activity is not open."
+msgstr "Kegiatan pelatihan tidak dibuka."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "This QR code is not valid today."
+msgstr "QR code ini tidak valid hari ini."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/controllers/main.py:0
+#, python-format
+msgid "This QR code is unknown."
+msgstr "QR code ini tidak dikenal."
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_special_01
+msgid "This training is what I need"
+msgstr "Pelatihan ini memang yang saya butuhkan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__attend_time
+msgid "Time when the attendance was recorded by the QR code."
+msgstr "Waktu kehadiran dicatat melalui QR code."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_start_time
+msgid "Time when the participant first opened the evaluation."
+msgstr "Waktu peserta pertama kali membuka evaluasi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_start_time
+msgid "Time when the participant first opened the post-test."
+msgstr "Waktu peserta pertama kali membuka post-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_start_time
+msgid "Time when the participant first opened the pre-test."
+msgstr "Waktu peserta pertama kali membuka pre-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__evaluation_end_time
+msgid "Time when the participant submitted the evaluation."
+msgstr "Waktu peserta mengirim evaluasi."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_end_time
+msgid "Time when the participant submitted the post-test."
+msgstr "Waktu peserta mengirim post-test."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_end_time
+msgid "Time when the participant submitted the pre-test."
+msgstr "Waktu peserta mengirim pre-test."
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_section,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_section_trainer
+msgid "Trainer"
+msgstr "Pemateri"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_01
+msgid "Trainer Name"
+msgstr "Nama Pemateri"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__trainer_partner_ids
+msgid "Trainers"
+msgstr "Pemateri"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__trainer_partner_ids
+msgid ""
+"Trainers of the activity. An internal trainer is selected through the "
+"contact of the employee."
+msgstr "Pemateri kegiatan. Pemateri internal dipilih melalui kontak karyawan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__training_id
+msgid "Training"
+msgstr "Pelatihan"
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_search
+msgid "Training Type"
+msgstr "Tipe Pelatihan"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__training_id
+msgid "Training activity of the participant."
+msgstr "Kegiatan pelatihan milik peserta."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__training_id
+msgid "Training activity that owns the question."
+msgstr "Kegiatan pelatihan pemilik soal."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__training_id
+msgid "Training activity that owns this day."
+msgstr "Kegiatan pelatihan pemilik hari ini."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__training_id
+msgid "Training activity that receives the imported participants."
+msgstr "Kegiatan pelatihan yang menerima peserta hasil impor."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_question__training_id
+msgid "Training activity that receives the imported questions."
+msgstr "Kegiatan pelatihan yang menerima soal hasil impor."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__day_id
+msgid "Training day of this attendance line."
+msgstr "Hari pelatihan baris kehadiran ini."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__day_ids
+msgid "Training days generated from the period of the activity."
+msgstr "Hari pelatihan yang dibuat dari periode kegiatan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__material
+msgid "Training material file."
+msgstr "Berkas materi pelatihan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__type_id
+msgid "Type"
+msgstr "Tipe"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_answer__item_type
+msgid "Type of the answered item."
+msgstr "Tipe item yang dijawab."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada catatan."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__type_id
+msgid "Type of the in-house training activity."
+msgstr "Tipe kegiatan pelatihan internal."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_unread
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_unread
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_unread
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__user_id
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__user_id
+msgid "User of the employee. Used by the record rules."
+msgstr "Pengguna karyawan. Dipakai oleh aturan rekaman."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__website_message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__website_message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__website_message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__website_message_ids
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_item__website_message_ids
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_evaluation_section__website_message_ids
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin turunan\n"
+"  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_attendance
+msgid "Yes"
+msgstr "Ya"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_facility_06
+msgid "Your Notes on the Facilities and Infrastructure"
+msgstr "Catatan Anda tentang Sarana dan Prasarana"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_material_06
+msgid "Your Notes on the Material"
+msgstr "Catatan Anda tentang Materi"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_trainer_09
+msgid "Your Notes on the Trainer"
+msgstr "Catatan Anda tentang Pemateri"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "Your attendance has already been recorded."
+msgstr "Kehadiran Anda sudah tercatat."
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "Your attendance has been recorded."
+msgstr "Kehadiran Anda telah tercatat."
+
+#. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/xml/evaluation_page.xml:0
+#, python-format
+msgid "Your evaluation score:"
+msgstr "Nilai evaluasi Anda:"
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_evaluation_item,name:ssi_employee_in_house_training.employee_in_house_training_evaluation_item_special_02
+msgid "Your input on the overall activity for future improvement"
+msgstr "Masukan Anda tentang kegiatan secara keseluruhan untuk perbaikan ke depan"
+
+#. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Your score:"
+msgstr "Nilai Anda:"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "an option from A to D is empty"
+msgstr "salah satu pilihan A sampai D kosong"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "the correct answer '%s' is not between a and e"
+msgstr "jawaban benar '%s' tidak berada di antara a dan e"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "the correct answer is e but option E is empty"
+msgstr "jawaban benar adalah e tetapi pilihan E kosong"
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "the question is empty"
+msgstr "soal kosong"
