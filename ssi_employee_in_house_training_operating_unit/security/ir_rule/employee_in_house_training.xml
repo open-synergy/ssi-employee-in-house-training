@@ -20,4 +20,112 @@
     <field name="perm_read" eval="1" />
     <field name="perm_create" eval="1" />
 </record>
+
+<record id="employee_in_house_training_day_rule_ou" model="ir.rule">
+    <field
+            name="name"
+        >employee_in_house_training_day - Responsible to operating unit data</field>
+    <field
+            name="model_id"
+            ref="ssi_employee_in_house_training.model_employee_in_house_training_day"
+        />
+    <field name="groups" eval="[(4, ref('employee_in_house_training_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('training_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="employee_in_house_training_participant_rule_ou" model="ir.rule">
+    <field
+            name="name"
+        >employee_in_house_training_participant - Responsible to operating unit data</field>
+    <field
+            name="model_id"
+            ref="ssi_employee_in_house_training.model_employee_in_house_training_participant"
+        />
+    <field name="groups" eval="[(4, ref('employee_in_house_training_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('training_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="employee_in_house_training_attendance_rule_ou" model="ir.rule">
+    <field
+            name="name"
+        >employee_in_house_training_attendance - Responsible to operating unit data</field>
+    <field
+            name="model_id"
+            ref="ssi_employee_in_house_training.model_employee_in_house_training_attendance"
+        />
+    <field name="groups" eval="[(4, ref('employee_in_house_training_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('participant_id.training_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="employee_in_house_training_question_rule_ou" model="ir.rule">
+    <field
+            name="name"
+        >employee_in_house_training_question - Responsible to operating unit data</field>
+    <field
+            name="model_id"
+            ref="ssi_employee_in_house_training.model_employee_in_house_training_question"
+        />
+    <field name="groups" eval="[(4, ref('employee_in_house_training_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('training_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="employee_in_house_training_answer_rule_ou" model="ir.rule">
+    <field
+            name="name"
+        >employee_in_house_training_answer - Responsible to operating unit data</field>
+    <field
+            name="model_id"
+            ref="ssi_employee_in_house_training.model_employee_in_house_training_answer"
+        />
+    <field name="groups" eval="[(4, ref('employee_in_house_training_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('participant_id.training_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="employee_in_house_training_evaluation_answer_rule_ou" model="ir.rule">
+    <field
+            name="name"
+        >employee_in_house_training_evaluation_answer - Responsible to operating unit data</field>
+    <field
+            name="model_id"
+            ref="ssi_employee_in_house_training.model_employee_in_house_training_evaluation_answer"
+        />
+    <field name="groups" eval="[(4, ref('employee_in_house_training_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('participant_id.training_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
 </odoo>
