@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl-3.0) -->
+<odoo>
+  <data>
+    <menuitem
+            id="menu_in_house_training_root"
+            name="In-House Training"
+            parent="ssi_hr.hr_career_management_menu"
+            sequence="30"
+        />
+  </data>
+</odoo>

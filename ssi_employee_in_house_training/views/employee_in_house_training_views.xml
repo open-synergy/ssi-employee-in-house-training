@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <record id="employee_in_house_training_view_search" model="ir.ui.view">
+      <field name="name">employee_in_house_training - search</field>
+      <field name="model">employee_in_house_training</field>
+      <field
+                name="inherit_id"
+                ref="ssi_transaction_mixin.mixin_transaction_view_search"
+            />
+      <field name="mode">primary</field>
+      <field name="arch" type="xml">
+        <data>
+          <xpath expr="//field[@name='user_id']" position="after">
+            <field name="type_id" />
+            <field name="location" />
+            <field name="date_start" />
+            <field name="date_end" />
+          </xpath>
+          <xpath expr="//filter[@name='grp_state']" position="after">
+            <filter
+                            name="grp_type"
+                            string="Training Type"
+                            context="{'group_by':'type_id'}"
+                        />
+            <filter
+                            name="grp_date_start"
+                            string="Start Date"
+                            context="{'group_by':'date_start'}"
+                        />
+          </xpath>
+        </data>
+      </field>
+    </record>
+
+    <record id="employee_in_house_training_view_tree" model="ir.ui.view">
+      <field name="name">employee_in_house_training - tree</field>
+      <field name="model">employee_in_house_training</field>
+      <field
+                name="inherit_id"
+                ref="ssi_transaction_mixin.mixin_transaction_view_tree"
+            />
+      <field name="mode">primary</field>
+      <field name="arch" type="xml">
+        <data>
+          <xpath expr="//field[@name='company_id']" position="after">
+            <field name="type_id" />
+            <field name="location" />
+            <field name="date_start" />
+            <field name="date_end" />
+            <field name="participant_count" />
+          </xpath>
+        </data>
+      </field>
+    </record>
+
+    <record id="employee_in_house_training_view_form" model="ir.ui.view">
+      <field name="name">employee_in_house_training - form</field>
+      <field name="model">employee_in_house_training</field>
+      <field
+                name="inherit_id"
+                ref="ssi_transaction_mixin.mixin_transaction_view_form"
+            />
+      <field name="mode">primary</field>
+      <field name="arch" type="xml">
+        <data>
+          <xpath expr="//field[@name='state']" position="before">
+            <button
+                            name="%(employee_in_house_training_import_participant_action)d"
+                            string="Import Participants"
+                            type="action"
+                            context="{'default_training_id': id}"
+                            groups="ssi_employee_in_house_training.employee_in_house_training_user_group"
+                            attrs="{'invisible':[('state','not in',['draft','open'])]}"
+                        />
+          </xpath>
+          <xpath expr="//div[@name='button_box']" position="inside">
+            <button
+                            class="oe_stat_button"
+                            icon="fa-users"
+                            disabled="1"
+                            string="Participants"
+                        >
+              <field name="participant_count" widget="statinfo" string="Participants" />
+            </button>
+            <button
+                            class="oe_stat_button"
+                            icon="fa-calendar"
+                            disabled="1"
+                            string="Days"
+                        >
+              <field name="day_count" widget="statinfo" string="Days" />
+            </button>
+          </xpath>
+          <xpath expr="//field[@name='user_id']" position="after">
+            <field name="type_id" />
+            <field name="location" />
+            <field name="trainer_partner_ids" widget="many2many_tags" />
+          </xpath>
+          <xpath expr="//group[@name='header_right']" position="inside">
+            <field name="date_start" />
+            <field name="date_end" />
+            <field name="attendance_threshold" />
+            <field name="material_name" invisible="1" />
+            <field name="material" filename="material_name" />
+            <field name="material_url" widget="url" />
+          </xpath>
+          <xpath expr="//page[@name='note']" position="before">
+            <page name="participant" string="Participants">
+              <field name="participant_ids" nolabel="1" colspan="4">
+                <tree editable="bottom">
+                  <field name="employee_id" />
+                  <field name="is_not_planned" />
+                  <field name="present_count" />
+                  <field name="attendance_rate" />
+                  <field name="is_attendance_passed" />
+                </tree>
+                <form>
+                  <group name="participant_form" col="2">
+                    <field name="employee_id" />
+                    <field name="is_not_planned" />
+                    <field name="present_count" />
+                    <field name="attendance_rate" />
+                    <field name="is_attendance_passed" />
+                  </group>
+                </form>
+              </field>
+            </page>
+            <page name="day" string="Days">
+              <field name="day_ids" nolabel="1" colspan="4">
+                <tree>
+                  <field name="date" />
+                  <field name="present_count" />
+                </tree>
+                <form>
+                  <group name="day_form" col="2">
+                    <field name="date" />
+                    <field name="present_count" />
+                  </group>
+                </form>
+              </field>
+            </page>
+          </xpath>
+        </data>
+      </field>
+    </record>
+
+    <record id="employee_in_house_training_day_view_form" model="ir.ui.view">
+      <field name="name">employee_in_house_training_day - form</field>
+      <field name="model">employee_in_house_training_day</field>
+      <field name="arch" type="xml">
+        <form create="0" edit="0" delete="0">
+          <sheet>
+            <group name="main" col="2">
+              <field name="training_id" />
+              <field name="date" />
+              <field name="present_count" />
+              <field name="qr_image" widget="image" options="{'size': [200, 200]}" />
+            </group>
+            <field name="attendance_ids" nolabel="1" colspan="4">
+              <tree>
+                <field name="participant_id" />
+                <field name="is_present" />
+                <field name="attend_time" />
+              </tree>
+              <form>
+                <group name="attendance_form" col="2">
+                  <field name="participant_id" />
+                  <field name="is_present" />
+                  <field name="attend_time" />
+                </group>
+              </form>
+            </field>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="employee_in_house_training_action" model="ir.actions.act_window">
+      <field name="name">Employee In-House Trainings</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">employee_in_house_training</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+            id="employee_in_house_training_menu"
+            name="In-House Trainings"
+            action="employee_in_house_training_action"
+            groups="employee_in_house_training_viewer_group"
+            parent="menu_in_house_training_root"
+            sequence="100"
+        />
+  </data>
+</odoo>

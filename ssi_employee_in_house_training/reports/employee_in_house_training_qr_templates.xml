@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <template id="employee_in_house_training_qr">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-foreach="o.day_ids" t-as="day">
+          <t t-call="web.basic_layout">
+            <div class="page" style="text-align: center; page-break-after: always;">
+              <h2 t-esc="o.display_name" />
+              <h3 t-esc="o.type_id.name" />
+              <h3 t-field="day.date" />
+              <img
+                                t-if="day.qr_image"
+                                t-att-src="image_data_uri(day.qr_image)"
+                                style="width: 360px; height: 360px;"
+                            />
+            </div>
+          </t>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

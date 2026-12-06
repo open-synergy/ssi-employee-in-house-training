@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <record id="action_report_employee_in_house_training_qr" model="ir.actions.report">
+    <field name="name">Print Attendance QR</field>
+    <field name="model">employee_in_house_training</field>
+    <field name="report_type">qweb-pdf</field>
+    <field
+            name="report_name"
+        >ssi_employee_in_house_training.employee_in_house_training_qr</field>
+    <field
+            name="report_file"
+        >ssi_employee_in_house_training.employee_in_house_training_qr</field>
+    <field name="binding_model_id" ref="model_employee_in_house_training" />
+    <field name="binding_type">report</field>
+    <field
+            name="groups_id"
+            eval="[(4, ref('employee_in_house_training_viewer_group'))]"
+        />
+  </record>
+</odoo>

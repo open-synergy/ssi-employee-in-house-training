@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <template id="attendance_result" name="In-House Training Attendance Result">
+    <t t-call="web.layout">
+      <t t-set="title">In-House Training Attendance</t>
+      <div class="container mt-5 text-center">
+        <h2>In-House Training Attendance</h2>
+        <t t-if="result.get('training')">
+          <p>
+            <strong t-esc="result['training']" />
+            <span t-if="result.get('date')">
+              -
+              <t t-esc="result['date']" />
+            </span>
+          </p>
+        </t>
+        <div
+                    t-attf-class="alert #{result['status'] == 'rejected' and 'alert-danger' or 'alert-success'}"
+                    role="alert"
+                >
+          <t t-esc="result['message']" />
+        </div>
+        <a
+                    class="btn btn-primary"
+                    href="/web#action=ssi_employee_in_house_training.employee_in_house_training_my_action"
+                >My In-House Trainings</a>
+      </div>
+    </t>
+  </template>
+</odoo>

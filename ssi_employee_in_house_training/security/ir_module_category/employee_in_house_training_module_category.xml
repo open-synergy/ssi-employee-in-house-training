@@ -1,0 +1,16 @@
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <!-- E.1: ir.module.category for transaction object -->
+    <record id="employee_in_house_training_workflow" model="ir.module.category">
+      <field name="name">Employee In-House Training</field>
+      <field name="parent_id" ref="ssi_hr.human_resource_module_category" />
+    </record>
+    <record id="employee_in_house_training_data_ownership" model="ir.module.category">
+      <field name="name">Employee In-House Training</field>
+      <field name="parent_id" ref="ssi_hr.human_resource_data_module_category" />
+    </record>
+  </data>
+</odoo>

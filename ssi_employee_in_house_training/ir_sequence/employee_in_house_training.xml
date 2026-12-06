@@ -1,0 +1,17 @@
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <!-- E.5: ir.sequence for transaction object -->
+    <record id="sequence_employee_in_house_training" model="ir.sequence">
+      <field name="name">Employee In-House Training</field>
+      <field name="code">employee_in_house_training</field>
+      <field name="padding">6</field>
+      <field name="prefix">EIT/%(range_year)s/</field>
+      <field name="number_next" eval="1" />
+      <field name="number_increment" eval="1" />
+      <field name="use_date_range" eval="1" />
+    </record>
+  </data>
+</odoo>
