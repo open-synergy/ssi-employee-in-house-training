@@ -62,8 +62,11 @@ class TestEmployeeInHouseTrainingController(HttpSavepointCase):
         cls.env["employee_in_house_training_participant"].create(
             {"training_id": cls.training.id, "employee_id": cls.emp_a.id}
         )
+        admin = cls.env.ref("base.user_admin")
         cls.training.action_confirm()
-        cls.training.with_context(bypass_policy_check=True).action_approve_approval()
+        cls.training.invalidate_cache()
+        cls.training.with_user(admin).action_approve_approval()
+        cls.training.invalidate_cache()
         cls.day_today = cls.training.day_ids.filtered(lambda r: r.date == today)
         cls.day_tomorrow = cls.training.day_ids.filtered(lambda r: r.date == tomorrow)
 

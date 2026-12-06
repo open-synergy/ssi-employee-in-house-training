@@ -35,14 +35,17 @@ class TestUiEmployeeInHouseTraining(HttpSavepointCase):
     def _open_training(cls, training):
         """Move a training to the open state through its actions.
 
-        The superuser is not a registered approver, so the policy check
-        is bypassed on the approval step of this fixture.
+        The approval step runs as the admin user, who belongs to the
+        validator group and so is a registered approver. A bypass of the
+        policy check does not replace the approver role.
 
         :param training: draft training record
         """
+        admin = cls.env.ref("base.user_admin")
         training.action_confirm()
         training.invalidate_cache()
-        training.with_context(bypass_policy_check=True).action_approve_approval()
+        training.with_user(admin).action_approve_approval()
+        training.invalidate_cache()
 
     @classmethod
     def setUpClass(cls):
