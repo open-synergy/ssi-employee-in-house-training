@@ -1,0 +1,1229 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_employee_in_house_training
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__name
+msgid "# Document"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid "%s participant(s) added, %s already registered and skipped."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__active
+msgid "Active"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__active_approval_ids
+msgid "Active Approvals"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__active_approver_partner_ids
+msgid "Active Partners"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__active_approver_user_ids
+msgid "Active Users"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_state
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_all
+msgid "All"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__approval_template_id
+msgid "Approval Configuration"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approval_template_id
+msgid "Approval Template"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approval_ids
+msgid "Approvals"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approved
+msgid "Approved"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__attend_time
+msgid "Attend Time"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_attendance_passed
+msgid "Attendance Passed"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_rate
+msgid "Attendance Rate (%)"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__attendance_threshold
+msgid "Attendance Threshold (%)"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_ids
+msgid "Attendance lines of the participant, one for each day."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__attendance_ids
+msgid "Attendance lines of this day."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__attendance_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_ids
+msgid "Attendances"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__approve_ok
+msgid "Can Approve"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__cancel_ok
+msgid "Can Cancel"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__confirm_ok
+msgid "Can Confirm"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__done_ok
+msgid "Can Finished"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__reject_ok
+msgid "Can Reject"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__restart_ok
+msgid "Can Restart"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__open_ok
+msgid "Can Start"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__terminate_ok
+msgid "Can Terminate"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__cancel_reason_id
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_attendance_passed
+msgid ""
+"Checked when the attendance rate reaches the threshold of the activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_not_planned
+msgid ""
+"Checked when the employee joined by scanning the QR code without being "
+"invited."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__is_present
+msgid ""
+"Checked when the participant is present on the day. It can be corrected by "
+"the user while the activity is open."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_type,name:ssi_employee_in_house_training.employee_in_house_training_type_coaching
+msgid "Coaching"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__code
+msgid "Code"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__company_id
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_company_group
+msgid "Company"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__company_partner_id
+msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_child_company_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid ""
+"Context: Import participants\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Fix the rows and import again"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid ""
+"Context: Import participants\n"
+"Database ID: %s\n"
+"Problem: No file is uploaded\n"
+"Solution: Upload an Excel file"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid ""
+"Context: Import participants\n"
+"Database ID: %s\n"
+"Problem: The file cannot be read: %s\n"
+"Solution: Upload a valid .xlsx file"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid ""
+"Context: Validate QR token\n"
+"Database ID: %s\n"
+"Problem: QR token is not unique\n"
+"Solution: Use another token"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_attendance.py:0
+#, python-format
+msgid ""
+"Context: Validate attendance\n"
+"Database ID: %s\n"
+"Problem: Attendance of the day already exists\n"
+"Solution: Remove the duplicated attendance"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training.py:0
+#, python-format
+msgid ""
+"Context: Validate attendance threshold\n"
+"Database ID: %s\n"
+"Problem: Attendance threshold out of range\n"
+"Solution: Set a value between 0 and 100"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Validate participant\n"
+"Database ID: %s\n"
+"Problem: Employee is already a participant\n"
+"Solution: Remove the duplicated participant"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__date
+msgid "Date"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__date_end
+msgid "Date End"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__date_start
+msgid "Date Start"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__date
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__date
+msgid "Date of the training day."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__day_id
+msgid "Day"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__day_count
+msgid "Day Count"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__day_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Days"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:employee_in_house_training_type,name:ssi_employee_in_house_training.employee_in_house_training_type_development
+msgid "Development"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+msgid "Download Template"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__employee_id
+msgid "Employee"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training
+#: model:ir.module.category,name:ssi_employee_in_house_training.employee_in_house_training_data_ownership
+#: model:ir.module.category,name:ssi_employee_in_house_training.employee_in_house_training_workflow
+msgid "Employee In-House Training"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_attendance
+msgid "Employee In-House Training Attendance"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_day
+msgid "Employee In-House Training Day"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_participant
+msgid "Employee In-House Training Participant"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_type
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_type_group
+msgid "Employee In-House Training Type"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_type_action
+msgid "Employee In-House Training Types"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_action
+msgid "Employee In-House Trainings"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__employee_id
+msgid "Employee that takes part in the training activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__participant_ids
+msgid "Employees that take part in the training activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__file
+msgid "Excel File"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__file
+msgid ""
+"Excel file (.xlsx) with the employee code in column A and the employee name "
+"in column B. The first row is the title."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__filename
+msgid "File Name"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__material_name
+msgid "File name of the training material."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_type_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_icon
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_unread
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+msgid "Import"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_import_participant_action
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+#, python-format
+msgid "Import Participants"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_import_participant
+msgid "Import Participants of Employee In-House Training"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.menu_in_house_training_root
+msgid "In-House Training"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.attendance_result
+msgid "In-House Training Attendance"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_type_menu
+msgid "In-House Training Types"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_menu
+msgid "In-House Trainings"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_is_follower
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__material_url
+msgid "Link to the training material hosted elsewhere."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__location
+msgid "Location"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__material
+msgid "Material"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__material_name
+msgid "Material File Name"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__material_url
+msgid "Material URL"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__attendance_threshold
+msgid ""
+"Minimum attendance percentage that a participant must reach to pass the "
+"attendance requirement. Between 0 and 100."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_my_action
+#: model:ir.ui.menu,name:ssi_employee_in_house_training.employee_in_house_training_my_menu
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.attendance_result
+msgid "My In-House Trainings"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__name
+msgid "Name"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__filename
+msgid "Name of the uploaded file."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__need_validation
+msgid "Need Validation"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_summary
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_type_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__next_approval_ids
+msgid "Next Approvals"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "No employee is linked to your user."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__is_not_planned
+msgid "Not Invited"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__note
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__note
+msgid "Note"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__present_count
+msgid "Number of days the participant is present."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_has_error_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__participant_count
+msgid "Number of participants of the activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__present_count
+msgid "Number of participants that are present on this day."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__day_count
+msgid "Number of training days of the activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__message_unread_counter
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__participant_id
+msgid "Participant"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__participant_count
+msgid "Participant Count"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__participant_id
+msgid "Participant that owns this attendance line."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__participant_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Participants"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__attendance_rate
+msgid ""
+"Percentage of days the participant is present. Zero when the activity has no"
+" day yet."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__location
+msgid "Place where the training activity takes place."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__policy_template_id
+msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__is_present
+msgid "Present"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__present_count
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__present_count
+msgid "Present Count"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.actions.report,name:ssi_employee_in_house_training.action_report_employee_in_house_training_qr
+msgid "Print Attendance QR"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__qr_image
+msgid "QR Code"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__qr_token
+msgid "QR Token"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__qr_token
+msgid "Random token that is encoded in the attendance QR code."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__activity_user_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid "Row %s: employee code '%s' is unknown."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
+#, python-format
+msgid "Row %s: name '%s' does not match employee code '%s'."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_search
+msgid "Start Date"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__state
+msgid "State"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_state
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__terminate_reason_id
+msgid "Terminate Reason"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__terminate_ok
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "The training activity is not open."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "This QR code is not valid today."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/controllers/main.py:0
+#, python-format
+msgid "This QR code is unknown."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__attend_time
+msgid "Time when the attendance was recorded by the QR code."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__trainer_partner_ids
+msgid "Trainers"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__trainer_partner_ids
+msgid ""
+"Trainers of the activity. An internal trainer is selected through the "
+"contact of the employee."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__training_id
+msgid "Training"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_search
+msgid "Training Type"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__training_id
+msgid "Training activity of the participant."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__training_id
+msgid "Training activity that owns this day."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__training_id
+msgid "Training activity that receives the imported participants."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_attendance__day_id
+msgid "Training day of this attendance line."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__day_ids
+msgid "Training days generated from the period of the activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__material
+msgid "Training material file."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__type_id
+msgid "Type"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__type_id
+msgid "Type of the in-house training activity."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_unread
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__user_id
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_user_group
+msgid "User"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__user_id
+msgid "User of the employee. Used by the record rules."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:res.groups,name:ssi_employee_in_house_training.employee_in_house_training_viewer_group
+msgid "Viewer"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__website_message_ids
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__website_message_ids
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_type__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "Your attendance has already been recorded."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
+#, python-format
+msgid "Your attendance has been recorded."
+msgstr ""
