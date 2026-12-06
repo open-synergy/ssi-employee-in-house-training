@@ -4,7 +4,7 @@
 
 {
     "name": "Employee In-House Training",
-    "version": "14.0.1.0.0",
+    "version": "14.0.1.0.1",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
     "website": "https://simetri-sinergi.id",
     "license": "AGPL-3",
