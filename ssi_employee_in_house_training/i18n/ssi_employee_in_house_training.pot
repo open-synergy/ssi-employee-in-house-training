@@ -25,6 +25,12 @@ msgid "%s participant(s) added, %s already registered and skipped."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "%s question(s) added."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__message_needaction
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__message_needaction
 msgid "Action Needed"
@@ -82,6 +88,26 @@ msgstr ""
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__answer
+msgid "Answer"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__correct_answer
+msgid "Answer key of the question. Participants cannot read it."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__answer_ids
+msgid "Answers"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__answer_ids
+msgid "Answers of the participant to the pre-test and post-test."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -206,6 +232,7 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_question_view_form
 msgid "Cancel"
 msgstr ""
 
@@ -220,6 +247,13 @@ msgid ""
 "Cancel policy\n"
 "\n"
 "* If active user can see and execute 'Cancel' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__is_correct
+msgid ""
+"Checked when the answer equals the correct answer of the question. "
+"Participants cannot read it."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -240,6 +274,46 @@ msgstr ""
 msgid ""
 "Checked when the participant is present on the day. It can be corrected by "
 "the user while the activity is open."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_submitted
+msgid "Checked when the participant submitted the post-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_submitted
+msgid "Checked when the participant submitted the pre-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__post_test_open
+msgid "Checked while participants can take the post-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__pre_test_open
+msgid "Checked while participants can take the pre-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_open
+msgid "Checked while the post-test of the activity is open."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_open
+msgid "Checked while the pre-test of the activity is open."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Close Post-Test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Close Pre-Test"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -286,6 +360,36 @@ msgid ""
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Change answer\n"
+"Database ID: %s\n"
+"Problem: The test is closed or already submitted\n"
+"Solution: Answers can only be changed while the test is open and not submitted"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Change answer\n"
+"Database ID: %s\n"
+"Problem: The test type is not valid\n"
+"Solution: Use the pre-test or the post-test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_question.py:0
+#, python-format
+msgid ""
+"Context: Change question\n"
+"Database ID: %s\n"
+"Problem: The training already has answers\n"
+"Solution: The question bank is locked, it cannot be changed anymore"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
 #, python-format
 msgid ""
@@ -316,6 +420,96 @@ msgid ""
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Fix the rows and import again"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: No file is uploaded\n"
+"Solution: Upload an Excel file"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: The file cannot be read: %s\n"
+"Solution: Upload a valid .xlsx file"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid ""
+"Context: Import questions\n"
+"Database ID: %s\n"
+"Problem: The training already has answers\n"
+"Solution: The question bank is locked, it cannot be changed anymore"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training.py:0
+#, python-format
+msgid ""
+"Context: Open test\n"
+"Database ID: %s\n"
+"Problem: The activity is not on progress or has no question\n"
+"Solution: Add questions and open the test while the activity is on progress"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Save answer\n"
+"Database ID: %s\n"
+"Problem: The question or the option is not valid\n"
+"Solution: Choose an option of a question of this test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Take test\n"
+"Database ID: %s\n"
+"Problem: The test belongs to another participant\n"
+"Solution: Take only your own test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Take test\n"
+"Database ID: %s\n"
+"Problem: The test is closed or already submitted\n"
+"Solution: Take the test only while it is open, once"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#, python-format
+msgid ""
+"Context: Take test\n"
+"Database ID: %s\n"
+"Problem: The test type is not valid\n"
+"Solution: Use the pre-test or the post-test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
 #, python-format
 msgid ""
@@ -323,6 +517,26 @@ msgid ""
 "Database ID: %s\n"
 "Problem: QR token is not unique\n"
 "Solution: Use another token"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Validate answer\n"
+"Database ID: %s\n"
+"Problem: The question belongs to another training\n"
+"Solution: Answer a question of the training of the participant"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_answer.py:0
+#, python-format
+msgid ""
+"Context: Validate answer\n"
+"Database ID: %s\n"
+"Problem: The question is already answered\n"
+"Solution: Change the existing answer instead"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -356,21 +570,47 @@ msgid ""
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_question.py:0
+#, python-format
+msgid ""
+"Context: Validate question\n"
+"Database ID: %s\n"
+"Problem: The correct answer is E but option E is empty\n"
+"Solution: Fill option E or choose another correct answer"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__is_correct
+msgid "Correct"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__correct_answer
+msgid "Correct Answer"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__create_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__create_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__create_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__create_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__create_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__create_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__create_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__create_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__create_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__create_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__create_date
 msgid "Created on"
 msgstr ""
@@ -420,10 +660,13 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__display_name
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__display_name
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__display_name
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__display_name
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__display_name
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__display_name
 msgid "Display Name"
 msgstr ""
@@ -438,6 +681,7 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_question_view_form
 msgid "Download Template"
 msgstr ""
 
@@ -454,6 +698,11 @@ msgid "Employee In-House Training"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_answer
+msgid "Employee In-House Training Answer"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_attendance
 msgid "Employee In-House Training Attendance"
 msgstr ""
@@ -466,6 +715,11 @@ msgstr ""
 #. module: ssi_employee_in_house_training
 #: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_participant
 msgid "Employee In-House Training Participant"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_question
+msgid "Employee In-House Training Question"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -496,6 +750,7 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__file
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__file
 msgid "Excel File"
 msgstr ""
 
@@ -507,7 +762,15 @@ msgid ""
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_question__file
+msgid ""
+"Excel file (.xlsx). The first row is the title. Columns: question, options A"
+" to D, optional option E, correct answer."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__filename
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__filename
 msgid "File Name"
 msgstr ""
 
@@ -549,10 +812,13 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__id
 msgid "ID"
 msgstr ""
@@ -585,6 +851,7 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_participant_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_import_question_view_form
 msgid "Import"
 msgstr ""
 
@@ -599,6 +866,19 @@ msgstr ""
 #. module: ssi_employee_in_house_training
 #: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_import_participant
 msgid "Import Participants of Employee In-House Training"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#: model:ir.actions.act_window,name:ssi_employee_in_house_training.employee_in_house_training_import_question_action
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+#, python-format
+msgid "Import Questions"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model,name:ssi_employee_in_house_training.model_employee_in_house_training_import_question
+msgid "Import Questions of Employee In-House Training"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -629,30 +909,39 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer____last_update
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance____last_update
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day____last_update
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question____last_update
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question____last_update
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type____last_update
 msgid "Last Modified on"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__write_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__write_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__write_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__write_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__write_uid
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__write_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__write_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__write_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__write_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__write_date
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_type__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -757,6 +1046,7 @@ msgstr ""
 
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__filename
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_question__filename
 msgid "Name of the uploaded file."
 msgstr ""
 
@@ -845,6 +1135,11 @@ msgid "Number of participants that are present on this day."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__question_count
+msgid "Number of questions in the question bank."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__day_count
 msgid "Number of training days of the activity."
 msgstr ""
@@ -856,6 +1151,52 @@ msgid "Number of unread messages"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Open Post-Test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Open Pre-Test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_a
+msgid "Option A"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_b
+msgid "Option B"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_c
+msgid "Option C"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_d
+msgid "Option D"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__option_e
+msgid "Option E"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__answer
+msgid "Option that the participant chose."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__sequence
+msgid "Order of the question in the test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__participant_id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__participant_id
 msgid "Participant"
 msgstr ""
@@ -863,6 +1204,11 @@ msgstr ""
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__participant_count
 msgid "Participant Count"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__participant_id
+msgid "Participant that gave the answer."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -904,6 +1250,72 @@ msgid "Policy Template"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#: model:ir.model.fields.selection,name:ssi_employee_in_house_training.selection__employee_in_house_training_answer__test_type__post
+#, python-format
+msgid "Post-Test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_end_time
+msgid "Post-Test End Time"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__post_test_open
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_open
+msgid "Post-Test Open"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_score
+msgid "Post-Test Score"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_start_time
+msgid "Post-Test Start Time"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_submitted
+msgid "Post-Test Submitted"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_participant.py:0
+#: model:ir.model.fields.selection,name:ssi_employee_in_house_training.selection__employee_in_house_training_answer__test_type__pre
+#, python-format
+msgid "Pre-Test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_end_time
+msgid "Pre-Test End Time"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__pre_test_open
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_open
+msgid "Pre-Test Open"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_score
+msgid "Pre-Test Score"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_start_time
+msgid "Pre-Test Start Time"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_submitted
+msgid "Pre-Test Submitted"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_attendance__is_present
 msgid "Present"
 msgstr ""
@@ -927,6 +1339,33 @@ msgstr ""
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__qr_token
 msgid "QR Token"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__question_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__question
+msgid "Question"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__question_count
+msgid "Question Count"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training__question_ids
+msgid "Question bank used by the pre-test and the post-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__question_id
+msgid "Question that is answered."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__question_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_view_form
+msgid "Questions"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -980,6 +1419,12 @@ msgid "Reviewer"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "Row %s: %s."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
 #, python-format
 msgid "Row %s: employee code '%s' is unknown."
@@ -989,6 +1434,21 @@ msgstr ""
 #: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_participant.py:0
 #, python-format
 msgid "Row %s: name '%s' does not match employee code '%s'."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_score
+msgid "Score of the post-test. Only meaningful once it is submitted."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_score
+msgid "Score of the pre-test. Only meaningful once it is submitted."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__sequence
+msgid "Sequence"
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -1020,6 +1480,30 @@ msgid ""
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Submit"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/js/test_page.js:0
+#, python-format
+msgid "Submit the test? You cannot change your answers afterwards."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_participant_view_form
+msgid "Take Post-Test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_in_house_training.employee_in_house_training_participant_view_form
+msgid "Take Pre-Test"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__terminate_reason_id
 msgid "Terminate Reason"
 msgstr ""
@@ -1030,6 +1514,46 @@ msgid ""
 "Terminate policy\n"
 "\n"
 "* If active user can see and execute 'Terminate' button"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_answer__test_type
+msgid "Test Type"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_answer__test_type
+msgid "Test that the answer belongs to."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_a
+msgid "Text of the answer option A."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_b
+msgid "Text of the answer option B."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_c
+msgid "Text of the answer option C."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_d
+msgid "Text of the answer option D."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__option_e
+msgid "Text of the optional answer option E."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__question
+msgid "Text of the question."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -1056,6 +1580,26 @@ msgid "Time when the attendance was recorded by the QR code."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_start_time
+msgid "Time when the participant first opened the post-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_start_time
+msgid "Time when the participant first opened the pre-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__post_test_end_time
+msgid "Time when the participant submitted the post-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_participant__pre_test_end_time
+msgid "Time when the participant submitted the pre-test."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training__trainer_partner_ids
 msgid "Trainers"
 msgstr ""
@@ -1070,7 +1614,9 @@ msgstr ""
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_day__training_id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_import_question__training_id
 #: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_participant__training_id
+#: model:ir.model.fields,field_description:ssi_employee_in_house_training.field_employee_in_house_training_question__training_id
 msgid "Training"
 msgstr ""
 
@@ -1085,6 +1631,11 @@ msgid "Training activity of the participant."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_question__training_id
+msgid "Training activity that owns the question."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
 #: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_day__training_id
 msgid "Training activity that owns this day."
 msgstr ""
@@ -1092,6 +1643,11 @@ msgstr ""
 #. module: ssi_employee_in_house_training
 #: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_participant__training_id
 msgid "Training activity that receives the imported participants."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: model:ir.model.fields,help:ssi_employee_in_house_training.field_employee_in_house_training_import_question__training_id
+msgid "Training activity that receives the imported questions."
 msgstr ""
 
 #. module: ssi_employee_in_house_training
@@ -1226,4 +1782,35 @@ msgstr ""
 #: code:addons/ssi_employee_in_house_training/models/employee_in_house_training_day.py:0
 #, python-format
 msgid "Your attendance has been recorded."
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#. openerp-web
+#: code:addons/ssi_employee_in_house_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Your score:"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "an option from A to D is empty"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "the correct answer '%s' is not between a and e"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "the correct answer is e but option E is empty"
+msgstr ""
+
+#. module: ssi_employee_in_house_training
+#: code:addons/ssi_employee_in_house_training/wizards/employee_in_house_training_import_question.py:0
+#, python-format
+msgid "the question is empty"
 msgstr ""
