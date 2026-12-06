@@ -9,7 +9,9 @@ Employee In-House Training - Operating Unit Integration
 This module integrates Operating Unit support into the Employee In-House
 Training module. It allows a training activity to be assigned to an operating
 unit, and limits the activities a user in the Operating Unit data ownership
-group can see to those of the operating units the user is assigned to.
+group can see to those of the operating units the user is assigned to. The days,
+participants, attendance, questions, answers and evaluation answers of a
+training follow the operating unit of the training they belong to.
 
 Participants keep access to the trainings they take part in, whatever the
 operating unit of the activity is.

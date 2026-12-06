@@ -310,3 +310,354 @@ scenarios:
         as_user: "user_other"
         save_as: "seen_by_other"
         expect_count: 0
+
+  - name: "In-House Training OU - Detail records follow the operating unit"
+    steps:
+      - step: "Create partner of operating unit 1"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou1_partner"
+        values:
+          name: "EIT OU Detail Partner 1"
+      - step: "Create operating unit 1"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou1"
+        values:
+          name: "EIT OU Detail 1"
+          code: "EITOUDET1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou1_partner.id"
+      - step: "Create partner of operating unit 2"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou2_partner"
+        values:
+          name: "EIT OU Detail Partner 2"
+      - step: "Create operating unit 2"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou2"
+        values:
+          name: "EIT OU Detail 2"
+          code: "EITOUDET2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou2_partner.id"
+      - step: "Create viewer user of operating unit 1 who is not a participant"
+        action: "create"
+        model: "res.users"
+        save_as: "user_a"
+        values:
+          name: "EIT OU Detail User A"
+          login: "eit_ou_detail_user_a"
+          company_id: "REF: base.main_company"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_employee_in_house_training.employee_in_house_training_viewer_group"
+                - "REF:
+                  ssi_employee_in_house_training_operating_unit.employee_in_house_training_ou_group"
+          assigned_operating_unit_ids:
+            - - 6
+              - 0
+              - - "EVAL: registry['ou1'].id"
+          default_operating_unit_id: "EVAL: registry['ou1'].id"
+      - step: "Create participant user"
+        action: "create"
+        model: "res.users"
+        save_as: "user_p"
+        values:
+          name: "EIT OU Detail User Participant"
+          login: "eit_ou_detail_user_p"
+          company_id: "REF: base.main_company"
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+      - step: "Create participant employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp"
+        values:
+          name: "EIT OU Detail Employee"
+          user_id: "REC: user_p.id"
+      - step: "Create training type"
+        action: "create"
+        model: "employee_in_house_training_type"
+        save_as: "itype"
+        values:
+          name: "EIT OU Type DETAIL"
+          code: "EIT-OU-DETAIL"
+      - step: "Create evaluation section"
+        action: "create"
+        model: "employee_in_house_training_evaluation_section"
+        save_as: "esection"
+        as_user: "base.user_admin"
+        values:
+          name: "EIT OU Detail Section"
+          code: "EIT-OU-DET-SEC"
+      - step: "Create evaluation item"
+        action: "create"
+        model: "employee_in_house_training_evaluation_item"
+        save_as: "eitem"
+        as_user: "base.user_admin"
+        values:
+          name: "EIT OU Detail Item"
+          code: "EIT-OU-DET-ITM"
+          section_id: "REC: esection.id"
+          item_type: "rating"
+      - step: "Create training 1 in operating unit 1"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "t1"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-12-14"
+          date_end: "2026-12-14"
+          operating_unit_id: "REC: ou1.id"
+      - step: "Add question to training 1"
+        action: "create"
+        model: "employee_in_house_training_question"
+        save_as: "q1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: t1.id"
+          question: "EIT OU Detail Question 1"
+          option_a: "A"
+          option_b: "B"
+          option_c: "C"
+          option_d: "D"
+          correct_answer: "a"
+      - step: "Add participant to training 1"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "p1"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: t1.id"
+          employee_id: "REC: emp.id"
+      - step: "Call action_confirm of training 1"
+        action: "call"
+        target: "t1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Call action_approve_approval of training 1"
+        action: "call"
+        target: "t1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Open the pre-test of training 1"
+        action: "call"
+        target: "t1"
+        method: "action_open_pre_test"
+        as_user: "base.user_admin"
+        asserts:
+          pre_test_open:
+            type: "value"
+            expected: true
+      - step: "Open the evaluation of training 1"
+        action: "call"
+        target: "t1"
+        method: "action_open_evaluation"
+        as_user: "base.user_admin"
+        asserts:
+          evaluation_open:
+            type: "value"
+            expected: true
+      - step: "Add pre-test answer to training 1"
+        action: "create"
+        model: "employee_in_house_training_answer"
+        save_as: "a1"
+        as_user: "base.user_admin"
+        values:
+          participant_id: "REC: p1.id"
+          question_id: "REC: q1.id"
+          test_type: "pre"
+          answer: "a"
+      - step: "Add evaluation answer to training 1"
+        action: "create"
+        model: "employee_in_house_training_evaluation_answer"
+        save_as: "ea1"
+        as_user: "base.user_admin"
+        values:
+          participant_id: "REC: p1.id"
+          item_id: "REC: eitem.id"
+          rating: 3
+      - step: "Create training 2 in operating unit 2"
+        action: "create"
+        model: "employee_in_house_training"
+        save_as: "t2"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: itype.id"
+          date_start: "2026-12-15"
+          date_end: "2026-12-15"
+          operating_unit_id: "REC: ou2.id"
+      - step: "Add question to training 2"
+        action: "create"
+        model: "employee_in_house_training_question"
+        save_as: "q2"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: t2.id"
+          question: "EIT OU Detail Question 2"
+          option_a: "A"
+          option_b: "B"
+          option_c: "C"
+          option_d: "D"
+          correct_answer: "a"
+      - step: "Add participant to training 2"
+        action: "create"
+        model: "employee_in_house_training_participant"
+        save_as: "p2"
+        as_user: "base.user_admin"
+        values:
+          training_id: "REC: t2.id"
+          employee_id: "REC: emp.id"
+      - step: "Call action_confirm of training 2"
+        action: "call"
+        target: "t2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Call action_approve_approval of training 2"
+        action: "call"
+        target: "t2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Open the pre-test of training 2"
+        action: "call"
+        target: "t2"
+        method: "action_open_pre_test"
+        as_user: "base.user_admin"
+        asserts:
+          pre_test_open:
+            type: "value"
+            expected: true
+      - step: "Open the evaluation of training 2"
+        action: "call"
+        target: "t2"
+        method: "action_open_evaluation"
+        as_user: "base.user_admin"
+        asserts:
+          evaluation_open:
+            type: "value"
+            expected: true
+      - step: "Add pre-test answer to training 2"
+        action: "create"
+        model: "employee_in_house_training_answer"
+        save_as: "a2"
+        as_user: "base.user_admin"
+        values:
+          participant_id: "REC: p2.id"
+          question_id: "REC: q2.id"
+          test_type: "pre"
+          answer: "a"
+      - step: "Add evaluation answer to training 2"
+        action: "create"
+        model: "employee_in_house_training_evaluation_answer"
+        save_as: "ea2"
+        as_user: "base.user_admin"
+        values:
+          participant_id: "REC: p2.id"
+          item_id: "REC: eitem.id"
+          rating: 3
+      - step: "Operating unit 1 user sees 1 day line(s) of training 1"
+        action: "search"
+        model: "employee_in_house_training_day"
+        domain: [["training_id", "=", "EVAL: registry['t1'].id"]]
+        as_user: "user_a"
+        save_as: "seen_day_t1"
+        expect_count: 1
+      - step: "Operating unit 1 user sees 1 participant line(s) of training 1"
+        action: "search"
+        model: "employee_in_house_training_participant"
+        domain: [["training_id", "=", "EVAL: registry['t1'].id"]]
+        as_user: "user_a"
+        save_as: "seen_participant_t1"
+        expect_count: 1
+      - step: "Operating unit 1 user sees 1 question line(s) of training 1"
+        action: "search"
+        model: "employee_in_house_training_question"
+        domain: [["training_id", "=", "EVAL: registry['t1'].id"]]
+        as_user: "user_a"
+        save_as: "seen_question_t1"
+        expect_count: 1
+      - step: "Operating unit 1 user sees 1 attendance line(s) of training 1"
+        action: "search"
+        model: "employee_in_house_training_attendance"
+        domain: [["participant_id.training_id", "=", "EVAL: registry['t1'].id"]]
+        as_user: "user_a"
+        save_as: "seen_attendance_t1"
+        expect_count: 1
+      - step: "Operating unit 1 user sees 1 answer line(s) of training 1"
+        action: "search"
+        model: "employee_in_house_training_answer"
+        domain: [["participant_id.training_id", "=", "EVAL: registry['t1'].id"]]
+        as_user: "user_a"
+        save_as: "seen_answer_t1"
+        expect_count: 1
+      - step: "Operating unit 1 user sees 1 evaluation answer line(s) of training 1"
+        action: "search"
+        model: "employee_in_house_training_evaluation_answer"
+        domain: [["participant_id.training_id", "=", "EVAL: registry['t1'].id"]]
+        as_user: "user_a"
+        save_as: "seen_evaluation_answer_t1"
+        expect_count: 1
+      - step: "Operating unit 1 user sees 0 day line(s) of training 2"
+        action: "search"
+        model: "employee_in_house_training_day"
+        domain: [["training_id", "=", "EVAL: registry['t2'].id"]]
+        as_user: "user_a"
+        save_as: "seen_day_t2"
+        expect_count: 0
+      - step: "Operating unit 1 user sees 0 participant line(s) of training 2"
+        action: "search"
+        model: "employee_in_house_training_participant"
+        domain: [["training_id", "=", "EVAL: registry['t2'].id"]]
+        as_user: "user_a"
+        save_as: "seen_participant_t2"
+        expect_count: 0
+      - step: "Operating unit 1 user sees 0 question line(s) of training 2"
+        action: "search"
+        model: "employee_in_house_training_question"
+        domain: [["training_id", "=", "EVAL: registry['t2'].id"]]
+        as_user: "user_a"
+        save_as: "seen_question_t2"
+        expect_count: 0
+      - step: "Operating unit 1 user sees 0 attendance line(s) of training 2"
+        action: "search"
+        model: "employee_in_house_training_attendance"
+        domain: [["participant_id.training_id", "=", "EVAL: registry['t2'].id"]]
+        as_user: "user_a"
+        save_as: "seen_attendance_t2"
+        expect_count: 0
+      - step: "Operating unit 1 user sees 0 answer line(s) of training 2"
+        action: "search"
+        model: "employee_in_house_training_answer"
+        domain: [["participant_id.training_id", "=", "EVAL: registry['t2'].id"]]
+        as_user: "user_a"
+        save_as: "seen_answer_t2"
+        expect_count: 0
+      - step: "Operating unit 1 user sees 0 evaluation answer line(s) of training 2"
+        action: "search"
+        model: "employee_in_house_training_evaluation_answer"
+        domain: [["participant_id.training_id", "=", "EVAL: registry['t2'].id"]]
+        as_user: "user_a"
+        save_as: "seen_evaluation_answer_t2"
+        expect_count: 0
